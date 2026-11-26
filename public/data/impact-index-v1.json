@@ -2,9 +2,359 @@
   "version": 1,
   "source": "repository",
   "generatedFrom": "work/impact/records",
-  "updatedAt": "2026-11-09",
-  "recordCount": 131,
+  "updatedAt": "2026-11-25",
+  "recordCount": 145,
   "records": [
+    {
+      "id": "cmux-55772",
+      "repository": "manaflow-ai/cmux",
+      "kind": "pull-request",
+      "number": 55772,
+      "title": "Agent chat: the composer no longer draws again on every streamed chunk",
+      "status": "merged",
+      "happenedAt": "2026-11-25T08:24:51Z",
+      "recordedAt": "2026-11-25",
+      "areas": [
+        "performance",
+        "work",
+        "latency"
+      ],
+      "summary": "Agent chat: the composer no longer draws again on every streamed chunk. Measured: composer:box renders: 83 to 1 count (83x) (`bun bench/composer-typing.bench.ts --mode L1 --engines chromium --lengths 60 --keys 500 --gap 20`, same lane VM, back to back).",
+      "evidence": {
+        "label": "cmux PR 55772",
+        "url": "https://redirect.github.com/manaflow-ai/cmux/pull/55772",
+        "basis": "PR body before/after table, before and after from the same harness: composer:box renders: 83 to 1 count (83x) (`bun bench/composer-typing.bench.ts --mode L1 --engines chromium --lengths 60 --keys 500 --gap 20`, same lane VM, back to back); to_frame p95: 34.9 to 17.7 ms (`bun bench/composer-typing.bench.ts --mode L1 --engines chromium --lengths 60 --keys 500 --gap 20`, same lane VM, back to back); driver late p95: 69 to 1 ms (69x) (`bun bench/composer-typing.bench.ts --mode L1 --engines chromium --lengths 60 --keys 500 --gap 20`, same lane VM, back to back); stream window max gap: 383 to 202 ms (`bun bench/composer-typing.bench.ts --mode L1 --engines chromium --lengths 60 --keys 500 --gap 20`, same lane VM, back to back). Evidence: https://redirect.github.com/manaflow-ai/cmux/pull/55772."
+      },
+      "claims": [
+        {
+          "id": "composer-box-renders",
+          "dimension": "work",
+          "metric": "composer:box renders",
+          "direction": "reduction",
+          "value": 82,
+          "unit": "count",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: `bun bench/composer-typing.bench.ts --mode L1 --engines chromium --lengths 60 --keys 500 --gap 20`, same lane VM, back to back",
+          "population": "`bun bench/composer-typing.bench.ts --mode L1 --engines chromium --lengths 60 --keys 500 --gap 20`, same lane VM, back to back",
+          "note": "83 count to 1 count (83x), `bun bench/composer-typing.bench.ts --mode L1 --engines chromium --lengths 60 --keys 500 --gap 20`, same lane VM, back to back. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": true,
+          "additive": false,
+          "overlapGroup": "cmux-55772"
+        },
+        {
+          "id": "to-frame-p95",
+          "dimension": "latency",
+          "metric": "to_frame p95",
+          "direction": "reduction",
+          "value": 17.2,
+          "unit": "ms",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: `bun bench/composer-typing.bench.ts --mode L1 --engines chromium --lengths 60 --keys 500 --gap 20`, same lane VM, back to back",
+          "population": "`bun bench/composer-typing.bench.ts --mode L1 --engines chromium --lengths 60 --keys 500 --gap 20`, same lane VM, back to back",
+          "note": "34.9 ms to 17.7 ms, `bun bench/composer-typing.bench.ts --mode L1 --engines chromium --lengths 60 --keys 500 --gap 20`, same lane VM, back to back. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": false,
+          "additive": false,
+          "overlapGroup": "cmux-55772"
+        },
+        {
+          "id": "driver-late-p95",
+          "dimension": "latency",
+          "metric": "driver late p95",
+          "direction": "reduction",
+          "value": 68,
+          "unit": "ms",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: `bun bench/composer-typing.bench.ts --mode L1 --engines chromium --lengths 60 --keys 500 --gap 20`, same lane VM, back to back",
+          "population": "`bun bench/composer-typing.bench.ts --mode L1 --engines chromium --lengths 60 --keys 500 --gap 20`, same lane VM, back to back",
+          "note": "69 ms to 1 ms (69x), `bun bench/composer-typing.bench.ts --mode L1 --engines chromium --lengths 60 --keys 500 --gap 20`, same lane VM, back to back. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": false,
+          "additive": false,
+          "overlapGroup": "cmux-55772"
+        },
+        {
+          "id": "stream-window-max-gap",
+          "dimension": "latency",
+          "metric": "stream window max gap",
+          "direction": "reduction",
+          "value": 181,
+          "unit": "ms",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: `bun bench/composer-typing.bench.ts --mode L1 --engines chromium --lengths 60 --keys 500 --gap 20`, same lane VM, back to back",
+          "population": "`bun bench/composer-typing.bench.ts --mode L1 --engines chromium --lengths 60 --keys 500 --gap 20`, same lane VM, back to back",
+          "note": "383 ms to 202 ms, `bun bench/composer-typing.bench.ts --mode L1 --engines chromium --lengths 60 --keys 500 --gap 20`, same lane VM, back to back. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": false,
+          "additive": false,
+          "overlapGroup": "cmux-55772"
+        }
+      ],
+      "sourcePath": "work/impact/records/cmux-55772.md"
+    },
+    {
+      "id": "cmux-55496",
+      "repository": "manaflow-ai/cmux",
+      "kind": "pull-request",
+      "number": 55496,
+      "title": "Move to Cloud and Bring Back stop polling: git.seed.status holds its answer until the job ends",
+      "status": "merged",
+      "happenedAt": "2026-11-25T03:36:02Z",
+      "recordedAt": "2026-11-25",
+      "areas": [
+        "performance",
+        "latency"
+      ],
+      "summary": "Move to Cloud and Bring Back stop polling: git.seed.status holds its answer until the job ends. Measured: seed push (Move to Cloud): 134 to 120 ms (`cmux-tui/tests/offload_roundtrip_bench.rs`, run as two daemons on Linux loopback with 30 KB of chat history).",
+      "evidence": {
+        "label": "cmux PR 55496",
+        "url": "https://redirect.github.com/manaflow-ai/cmux/pull/55496",
+        "basis": "PR body before/after table, before and after from the same harness: seed push (Move to Cloud): 134 to 120 ms (`cmux-tui/tests/offload_roundtrip_bench.rs`, run as two daemons on Linux loopback with 30 KB of chat history); Bring Back frozen sync: 306 to 289 ms (`cmux-tui/tests/offload_roundtrip_bench.rs`, run as two daemons on Linux loopback with 30 KB of chat history); Bring Back leg: 326 to 307 ms (`cmux-tui/tests/offload_roundtrip_bench.rs`, run as two daemons on Linux loopback with 30 KB of chat history); whole round trip: 669 to 654 ms (`cmux-tui/tests/offload_roundtrip_bench.rs`, run as two daemons on Linux loopback with 30 KB of chat history). Evidence: https://redirect.github.com/manaflow-ai/cmux/pull/55496."
+      },
+      "claims": [
+        {
+          "id": "seed-push-move-to-cloud",
+          "dimension": "latency",
+          "metric": "seed push (Move to Cloud)",
+          "direction": "reduction",
+          "value": 14,
+          "unit": "ms",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: `cmux-tui/tests/offload_roundtrip_bench.rs`, run as two daemons on Linux loopback with 30 KB of chat history",
+          "population": "`cmux-tui/tests/offload_roundtrip_bench.rs`, run as two daemons on Linux loopback with 30 KB of chat history",
+          "note": "134 ms to 120 ms, `cmux-tui/tests/offload_roundtrip_bench.rs`, run as two daemons on Linux loopback with 30 KB of chat history. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": true,
+          "additive": false,
+          "overlapGroup": "cmux-55496"
+        },
+        {
+          "id": "bring-back-frozen-sync",
+          "dimension": "latency",
+          "metric": "Bring Back frozen sync",
+          "direction": "reduction",
+          "value": 17,
+          "unit": "ms",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: `cmux-tui/tests/offload_roundtrip_bench.rs`, run as two daemons on Linux loopback with 30 KB of chat history",
+          "population": "`cmux-tui/tests/offload_roundtrip_bench.rs`, run as two daemons on Linux loopback with 30 KB of chat history",
+          "note": "306 ms to 289 ms, `cmux-tui/tests/offload_roundtrip_bench.rs`, run as two daemons on Linux loopback with 30 KB of chat history. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": false,
+          "additive": false,
+          "overlapGroup": "cmux-55496"
+        },
+        {
+          "id": "bring-back-leg",
+          "dimension": "latency",
+          "metric": "Bring Back leg",
+          "direction": "reduction",
+          "value": 19,
+          "unit": "ms",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: `cmux-tui/tests/offload_roundtrip_bench.rs`, run as two daemons on Linux loopback with 30 KB of chat history",
+          "population": "`cmux-tui/tests/offload_roundtrip_bench.rs`, run as two daemons on Linux loopback with 30 KB of chat history",
+          "note": "326 ms to 307 ms, `cmux-tui/tests/offload_roundtrip_bench.rs`, run as two daemons on Linux loopback with 30 KB of chat history. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": false,
+          "additive": false,
+          "overlapGroup": "cmux-55496"
+        },
+        {
+          "id": "whole-round-trip",
+          "dimension": "latency",
+          "metric": "whole round trip",
+          "direction": "reduction",
+          "value": 15,
+          "unit": "ms",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: `cmux-tui/tests/offload_roundtrip_bench.rs`, run as two daemons on Linux loopback with 30 KB of chat history",
+          "population": "`cmux-tui/tests/offload_roundtrip_bench.rs`, run as two daemons on Linux loopback with 30 KB of chat history",
+          "note": "669 ms to 654 ms, `cmux-tui/tests/offload_roundtrip_bench.rs`, run as two daemons on Linux loopback with 30 KB of chat history. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": false,
+          "additive": false,
+          "overlapGroup": "cmux-55496"
+        }
+      ],
+      "sourcePath": "work/impact/records/cmux-55496.md"
+    },
+    {
+      "id": "cmux-52504",
+      "repository": "manaflow-ai/cmux",
+      "kind": "pull-request",
+      "number": 52504,
+      "title": "WIP (machine checkpoint of a gone session, do not land): lane/acpmux-ls-constant",
+      "status": "merged",
+      "happenedAt": "2026-11-24T01:26:11Z",
+      "recordedAt": "2026-11-25",
+      "areas": [
+        "performance",
+        "work",
+        "latency"
+      ],
+      "summary": "WIP (machine checkpoint of a gone session, do not land): lane/acpmux-ls-constant. Measured: whole paged read, 833 chats (321 live, 4 KB rows), rows built: 925 to 323 count (2.9x) (`narrow_read_tests::a_whole_paged_read_builds_each_row_once_not_per_page`, fleet Linux job ff9fc6a… at 3f0851a).",
+      "evidence": {
+        "label": "cmux PR 52504",
+        "url": "https://redirect.github.com/manaflow-ai/cmux/actions/runs/45261849032",
+        "basis": "PR body before/after table, before and after from the same harness: whole paged read, 833 chats (321 live, 4 KB rows), rows built: 925 to 323 count (2.9x) (`narrow_read_tests::a_whole_paged_read_builds_each_row_once_not_per_page`, fleet Linux job ff9fc6a… at 3f0851a); same, wall time: 104.9 to 35.5 ms (3.0x) (same run); scale: 3,332 chats (1,284 live), rows built: 6,388 to 1,292 count (4.9x) (same run); scale: 3,332 chats, wall time: 685.2 to 135.7 ms (5.0x) (same run). Evidence: https://redirect.github.com/manaflow-ai/cmux/actions/runs/45261849032."
+      },
+      "claims": [
+        {
+          "id": "whole-paged-read-833-chats-321-live-4-kb-rows-rows-built",
+          "dimension": "work",
+          "metric": "whole paged read, 833 chats (321 live, 4 KB rows), rows built",
+          "direction": "reduction",
+          "value": 602,
+          "unit": "count",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: `narrow_read_tests::a_whole_paged_read_builds_each_row_once_not_per_page`, fleet Linux job ff9fc6a… at 3f0851a",
+          "population": "`narrow_read_tests::a_whole_paged_read_builds_each_row_once_not_per_page`, fleet Linux job ff9fc6a… at 3f0851a",
+          "note": "925 count to 323 count (2.9x), `narrow_read_tests::a_whole_paged_read_builds_each_row_once_not_per_page`, fleet Linux job ff9fc6a… at 3f0851a. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": true,
+          "additive": false,
+          "overlapGroup": "cmux-52504"
+        },
+        {
+          "id": "same-wall-time",
+          "dimension": "latency",
+          "metric": "same, wall time",
+          "direction": "reduction",
+          "value": 69.4,
+          "unit": "ms",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: same run",
+          "population": "same run",
+          "note": "104.9 ms to 35.5 ms (3.0x), same run. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": false,
+          "additive": false,
+          "overlapGroup": "cmux-52504"
+        },
+        {
+          "id": "scale-3-332-chats-1-284-live-rows-built",
+          "dimension": "work",
+          "metric": "scale: 3,332 chats (1,284 live), rows built",
+          "direction": "reduction",
+          "value": 5100,
+          "unit": "count",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: same run",
+          "population": "same run",
+          "note": "6,388 count to 1,292 count (4.9x), same run. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": false,
+          "additive": false,
+          "overlapGroup": "cmux-52504"
+        },
+        {
+          "id": "scale-3-332-chats-wall-time",
+          "dimension": "latency",
+          "metric": "scale: 3,332 chats, wall time",
+          "direction": "reduction",
+          "value": 550,
+          "unit": "ms",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: same run",
+          "population": "same run",
+          "note": "685.2 ms to 135.7 ms (5.0x), same run. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": false,
+          "additive": false,
+          "overlapGroup": "cmux-52504"
+        }
+      ],
+      "sourcePath": "work/impact/records/cmux-52504.md"
+    },
+    {
+      "id": "cmux-51620",
+      "repository": "manaflow-ai/cmux",
+      "kind": "pull-request",
+      "number": 51620,
+      "title": "composer: buttons and caret stay on the bottom, no jump on attach, tighter inside, taller cap, thumb only when relevant",
+      "status": "merged",
+      "happenedAt": "2026-11-23T10:41:48Z",
+      "recordedAt": "2026-11-25",
+      "areas": [
+        "performance",
+        "work"
+      ],
+      "summary": "composer: buttons and caret stay on the bottom, no jump on attach, tighter inside, taller cap, thumb only when relevant. Measured: Attachment add: largest one-frame step of the text (of a 42.8 px move): 29.3 to 7.3 px (4.0x) (before and after, headless Chromium, 1x).",
+      "evidence": {
+        "label": "cmux PR 51620",
+        "url": "https://redirect.github.com/manaflow-ai/cmux/pull/51620",
+        "basis": "PR body before/after table, before and after from the same harness: Attachment add: largest one-frame step of the text (of a 42.8 px move): 29.3 to 7.3 px (4.0x) (before and after, headless Chromium, 1x); Attachment remove: largest step (of a 29.3 px move): 18.1 to 7.3 px (2.5x) (before and after, headless Chromium, 1x); Text jump on attach (composer-attach-no-jump): 29 to 0.7 px (41x) (before and after, headless Chromium, 1x); Draft lead gap: 8 to 4 px (2.0x) (before and after, headless Chromium, 1x). Evidence: https://redirect.github.com/manaflow-ai/cmux/pull/51620."
+      },
+      "claims": [
+        {
+          "id": "attachment-add-largest-one-frame-step-of-the-text-of-a-42-8-",
+          "dimension": "work",
+          "metric": "Attachment add: largest one-frame step of the text (of a 42.8 px move)",
+          "direction": "reduction",
+          "value": 22,
+          "unit": "px",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: before and after, headless Chromium, 1x",
+          "population": "before and after, headless Chromium, 1x",
+          "note": "29.3 px to 7.3 px (4.0x), before and after, headless Chromium, 1x. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": true,
+          "additive": false,
+          "overlapGroup": "cmux-51620"
+        },
+        {
+          "id": "attachment-remove-largest-step-of-a-29-3-px-move",
+          "dimension": "work",
+          "metric": "Attachment remove: largest step (of a 29.3 px move)",
+          "direction": "reduction",
+          "value": 10.8,
+          "unit": "px",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: before and after, headless Chromium, 1x",
+          "population": "before and after, headless Chromium, 1x",
+          "note": "18.1 px to 7.3 px (2.5x), before and after, headless Chromium, 1x. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": false,
+          "additive": false,
+          "overlapGroup": "cmux-51620"
+        },
+        {
+          "id": "text-jump-on-attach-composer-attach-no-jump",
+          "dimension": "work",
+          "metric": "Text jump on attach (composer-attach-no-jump)",
+          "direction": "reduction",
+          "value": 28.3,
+          "unit": "px",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: before and after, headless Chromium, 1x",
+          "population": "before and after, headless Chromium, 1x",
+          "note": "29 px to 0.7 px (41x), before and after, headless Chromium, 1x. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": false,
+          "additive": false,
+          "overlapGroup": "cmux-51620"
+        },
+        {
+          "id": "draft-lead-gap",
+          "dimension": "work",
+          "metric": "Draft lead gap",
+          "direction": "reduction",
+          "value": 4,
+          "unit": "px",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: before and after, headless Chromium, 1x",
+          "population": "before and after, headless Chromium, 1x",
+          "note": "8 px to 4 px (2.0x), before and after, headless Chromium, 1x. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": false,
+          "additive": false,
+          "overlapGroup": "cmux-51620"
+        }
+      ],
+      "sourcePath": "work/impact/records/cmux-51620.md"
+    },
     {
       "id": "cmux-38993",
       "repository": "manaflow-ai/cmux",
@@ -471,6 +821,45 @@
       "sourcePath": "work/impact/records/cmux-36979.md"
     },
     {
+      "id": "cmux-34606",
+      "repository": "manaflow-ai/cmux",
+      "kind": "pull-request",
+      "number": 34606,
+      "title": "fix(composer): retain dictation hover while its menu is open",
+      "status": "merged",
+      "happenedAt": "2026-11-04T22:20:04Z",
+      "recordedAt": "2026-11-25",
+      "areas": [
+        "performance",
+        "work"
+      ],
+      "summary": "fix(composer): retain dictation hover while its menu is open. Measured: Popup opener hover mismatches, 12 cases: 12 to 0 count (`dictation-popup-hover.test.ts`, original vs patched CSS; run 41761893377).",
+      "evidence": {
+        "label": "cmux PR 34606",
+        "url": "https://redirect.github.com/manaflow-ai/cmux/pull/34606",
+        "basis": "PR body before/after table, before and after from the same harness: Popup opener hover mismatches, 12 cases: 12 to 0 count (`dictation-popup-hover.test.ts`, original vs patched CSS; run 41761893377). Evidence: https://redirect.github.com/manaflow-ai/cmux/pull/34606."
+      },
+      "claims": [
+        {
+          "id": "popup-opener-hover-mismatches-12-cases",
+          "dimension": "work",
+          "metric": "Popup opener hover mismatches, 12 cases",
+          "direction": "reduction",
+          "value": 12,
+          "unit": "count",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: `dictation-popup-hover.test.ts`, original vs patched CSS; run 41761893377",
+          "population": "`dictation-popup-hover.test.ts`, original vs patched CSS; run 41761893377",
+          "note": "12 count to 0 count, `dictation-popup-hover.test.ts`, original vs patched CSS; run 41761893377. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": true,
+          "additive": false,
+          "overlapGroup": "cmux-34606"
+        }
+      ],
+      "sourcePath": "work/impact/records/cmux-34606.md"
+    },
+    {
       "id": "cmux-34604",
       "repository": "manaflow-ai/cmux",
       "kind": "pull-request",
@@ -581,6 +970,45 @@
       "sourcePath": "work/impact/records/cmux-35138.md"
     },
     {
+      "id": "cmux-35063",
+      "repository": "manaflow-ai/cmux",
+      "kind": "pull-request",
+      "number": 35063,
+      "title": "fix(next): smooth window zoom motion",
+      "status": "merged",
+      "happenedAt": "2026-11-04T08:30:08Z",
+      "recordedAt": "2026-11-25",
+      "areas": [
+        "performance",
+        "work"
+      ],
+      "summary": "fix(next): smooth window zoom motion. Measured: 1x2 window-zoom missed frames: 9 to 8 count (same 120 Hz vdisplay harness).",
+      "evidence": {
+        "label": "cmux PR 35063",
+        "url": "https://redirect.github.com/manaflow-ai/cmux/pull/35063",
+        "basis": "PR body before/after table, before and after from the same harness: 1x2 window-zoom missed frames: 9 to 8 count (same 120 Hz vdisplay harness). Evidence: https://redirect.github.com/manaflow-ai/cmux/pull/35063."
+      },
+      "claims": [
+        {
+          "id": "1x2-window-zoom-missed-frames",
+          "dimension": "work",
+          "metric": "1x2 window-zoom missed frames",
+          "direction": "reduction",
+          "value": 1,
+          "unit": "count",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: same 120 Hz vdisplay harness",
+          "population": "same 120 Hz vdisplay harness",
+          "note": "9 count to 8 count, same 120 Hz vdisplay harness. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": true,
+          "additive": false,
+          "overlapGroup": "cmux-35063"
+        }
+      ],
+      "sourcePath": "work/impact/records/cmux-35063.md"
+    },
+    {
       "id": "cmux-34538",
       "repository": "manaflow-ai/cmux",
       "kind": "pull-request",
@@ -634,6 +1062,201 @@
         }
       ],
       "sourcePath": "work/impact/records/cmux-34538.md"
+    },
+    {
+      "id": "cmux-34997",
+      "repository": "manaflow-ai/cmux",
+      "kind": "pull-request",
+      "number": 34997,
+      "title": "fix(ci): recheck export carrier admission with the existing read token",
+      "status": "merged",
+      "happenedAt": "2026-11-04T07:37:51Z",
+      "recordedAt": "2026-11-25",
+      "areas": [
+        "performance",
+        "work"
+      ],
+      "summary": "fix(ci): recheck export carrier admission with the existing read token. Measured: Export lookups admitted from nine candidates after the primary read fails: 9 to 1 count (9.0x) (`Wiring.test_app_recheck_admits_one_waiter_after_the_primary_read_fails`).",
+      "evidence": {
+        "label": "cmux PR 34997",
+        "url": "https://redirect.github.com/manaflow-ai/cmux/pull/34997",
+        "basis": "PR body before/after table, before and after from the same harness: Export lookups admitted from nine candidates after the primary read fails: 9 to 1 count (9.0x) (`Wiring.test_app_recheck_admits_one_waiter_after_the_primary_read_fails`). Evidence: https://redirect.github.com/manaflow-ai/cmux/pull/34997."
+      },
+      "claims": [
+        {
+          "id": "export-lookups-admitted-from-nine-candidates-after-the-prima",
+          "dimension": "work",
+          "metric": "Export lookups admitted from nine candidates after the primary read fails",
+          "direction": "reduction",
+          "value": 8,
+          "unit": "count",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: `Wiring.test_app_recheck_admits_one_waiter_after_the_primary_read_fails`",
+          "population": "`Wiring.test_app_recheck_admits_one_waiter_after_the_primary_read_fails`",
+          "note": "9 count to 1 count (9.0x), `Wiring.test_app_recheck_admits_one_waiter_after_the_primary_read_fails`. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": true,
+          "additive": false,
+          "overlapGroup": "cmux-34997"
+        }
+      ],
+      "sourcePath": "work/impact/records/cmux-34997.md"
+    },
+    {
+      "id": "cmux-34628",
+      "repository": "manaflow-ai/cmux",
+      "kind": "pull-request",
+      "number": 34628,
+      "title": "fix(cmux-tui, cmux NEXT): the daemon answers a sidebar move promptly; a timeout toast says why in words",
+      "status": "merged",
+      "happenedAt": "2026-11-04T02:41:27Z",
+      "recordedAt": "2026-11-25",
+      "areas": [
+        "performance",
+        "latency"
+      ],
+      "summary": "fix(cmux-tui, cmux NEXT): the daemon answers a sidebar move promptly; a timeout toast says why in words. Measured: one 512-record non-output page, read-only on the 58 GB nightly registry (warm): 330 to 5 ms (66x) (sqlite3 CLI, same rows returned).",
+      "evidence": {
+        "label": "cmux PR 34628",
+        "url": "https://redirect.github.com/manaflow-ai/cmux/pull/34628",
+        "basis": "PR body before/after table, before and after from the same harness: one 512-record non-output page, read-only on the 58 GB nightly registry (warm): 330 to 5 ms (66x) (sqlite3 CLI, same rows returned). Evidence: https://redirect.github.com/manaflow-ai/cmux/pull/34628."
+      },
+      "claims": [
+        {
+          "id": "one-512-record-non-output-page-read-only-on-the-58-gb-nightl",
+          "dimension": "latency",
+          "metric": "one 512-record non-output page, read-only on the 58 GB nightly registry (warm)",
+          "direction": "reduction",
+          "value": 325,
+          "unit": "ms",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: sqlite3 CLI, same rows returned",
+          "population": "sqlite3 CLI, same rows returned",
+          "note": "330 ms to 5 ms (66x), sqlite3 CLI, same rows returned. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": true,
+          "additive": false,
+          "overlapGroup": "cmux-34628"
+        }
+      ],
+      "sourcePath": "work/impact/records/cmux-34628.md"
+    },
+    {
+      "id": "cmux-33429",
+      "repository": "manaflow-ai/cmux",
+      "kind": "pull-request",
+      "number": 33429,
+      "title": "fix(cloud): page direct directory listings without total caps",
+      "status": "merged",
+      "happenedAt": "2026-11-03T21:01:59Z",
+      "recordedAt": "2026-11-25",
+      "areas": [
+        "performance",
+        "size"
+      ],
+      "summary": "fix(cloud): page direct directory listings without total caps. Measured: 1,000 entries: peak CLI RSS: 48,176 to 47,560 KiB (same harness).",
+      "evidence": {
+        "label": "cmux PR 33429",
+        "url": "https://redirect.github.com/manaflow-ai/cmux/actions/runs/41605993809",
+        "basis": "PR body before/after table, before and after from the same harness: 1,000 entries: peak CLI RSS: 48,176 to 47,560 KiB (same harness). Evidence: https://redirect.github.com/manaflow-ai/cmux/actions/runs/41605993809."
+      },
+      "claims": [
+        {
+          "id": "1-000-entries-peak-cli-rss",
+          "dimension": "size",
+          "metric": "1,000 entries: peak CLI RSS",
+          "direction": "reduction",
+          "value": 616,
+          "unit": "KiB",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: same harness",
+          "population": "same harness",
+          "note": "48,176 KiB to 47,560 KiB, same harness. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": true,
+          "additive": false,
+          "overlapGroup": "cmux-33429"
+        }
+      ],
+      "sourcePath": "work/impact/records/cmux-33429.md"
+    },
+    {
+      "id": "cmux-33629",
+      "repository": "manaflow-ai/cmux",
+      "kind": "pull-request",
+      "number": 33629,
+      "title": "fix(perf): commit transcript rows on motion frames",
+      "status": "merged",
+      "happenedAt": "2026-11-03T18:56:50Z",
+      "recordedAt": "2026-11-25",
+      "areas": [
+        "performance",
+        "work"
+      ],
+      "summary": "fix(perf): commit transcript rows on motion frames. Measured: First-motion blank time (ms): 87 to 0 count (same run).",
+      "evidence": {
+        "label": "cmux PR 33629",
+        "url": "https://redirect.github.com/manaflow-ai/cmux/actions/runs/41623659964",
+        "basis": "PR body before/after table, before and after from the same harness: First-motion blank time (ms): 87 to 0 count (same run). Evidence: https://redirect.github.com/manaflow-ai/cmux/actions/runs/41623659964."
+      },
+      "claims": [
+        {
+          "id": "first-motion-blank-time-ms",
+          "dimension": "work",
+          "metric": "First-motion blank time (ms)",
+          "direction": "reduction",
+          "value": 87,
+          "unit": "count",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: same run",
+          "population": "same run",
+          "note": "87 count to 0 count, same run. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": true,
+          "additive": false,
+          "overlapGroup": "cmux-33629"
+        }
+      ],
+      "sourcePath": "work/impact/records/cmux-33629.md"
+    },
+    {
+      "id": "cmux-33662",
+      "repository": "manaflow-ai/cmux",
+      "kind": "pull-request",
+      "number": 33662,
+      "title": "fix(chat): avoid dirty placement IDs for equal height reports",
+      "status": "merged",
+      "happenedAt": "2026-11-03T12:21:31Z",
+      "recordedAt": "2026-11-25",
+      "areas": [
+        "performance",
+        "work"
+      ],
+      "summary": "fix(chat): avoid dirty placement IDs for equal height reports. Measured: Dirty IDs accumulated across 120 confirmation ticks: 120 to 0 count (`webviews/test/drawn-height-priority.test.tsx`).",
+      "evidence": {
+        "label": "cmux PR 33662",
+        "url": "https://redirect.github.com/manaflow-ai/cmux/pull/33662",
+        "basis": "PR body before/after table, before and after from the same harness: Dirty IDs accumulated across 120 confirmation ticks: 120 to 0 count (`webviews/test/drawn-height-priority.test.tsx`). Evidence: https://redirect.github.com/manaflow-ai/cmux/pull/33662."
+      },
+      "claims": [
+        {
+          "id": "dirty-ids-accumulated-across-120-confirmation-ticks",
+          "dimension": "work",
+          "metric": "Dirty IDs accumulated across 120 confirmation ticks",
+          "direction": "reduction",
+          "value": 120,
+          "unit": "count",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: `webviews/test/drawn-height-priority.test.tsx`",
+          "population": "`webviews/test/drawn-height-priority.test.tsx`",
+          "note": "120 count to 0 count, `webviews/test/drawn-height-priority.test.tsx`. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": true,
+          "additive": false,
+          "overlapGroup": "cmux-33662"
+        }
+      ],
+      "sourcePath": "work/impact/records/cmux-33662.md"
     },
     {
       "id": "cmux-32812",
@@ -704,6 +1327,61 @@
         }
       ],
       "sourcePath": "work/impact/records/cmux-32812.md"
+    },
+    {
+      "id": "cmux-33025",
+      "repository": "manaflow-ai/cmux",
+      "kind": "pull-request",
+      "number": 33025,
+      "title": "fix(acpmux): stage artifact saves and stream complete reads",
+      "status": "merged",
+      "happenedAt": "2026-11-03T09:39:07Z",
+      "recordedAt": "2026-11-25",
+      "areas": [
+        "performance",
+        "size"
+      ],
+      "summary": "fix(acpmux): stage artifact saves and stream complete reads. Measured: Artifact-create request body: 5,593,667 to 2,195 B (2548x) (Compact JSON, same 16 files).",
+      "evidence": {
+        "label": "cmux PR 33025",
+        "url": "https://redirect.github.com/manaflow-ai/cmux/pull/33025",
+        "basis": "PR body before/after table, before and after from the same harness: Artifact-create request body: 5,593,667 to 2,195 B (2548x) (Compact JSON, same 16 files); Upload + create request bodies: 5,593,667 to 4,196,499 B (Same serialization harness). Evidence: https://redirect.github.com/manaflow-ai/cmux/pull/33025."
+      },
+      "claims": [
+        {
+          "id": "artifact-create-request-body",
+          "dimension": "size",
+          "metric": "Artifact-create request body",
+          "direction": "reduction",
+          "value": 5590000,
+          "unit": "B",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: Compact JSON, same 16 files",
+          "population": "Compact JSON, same 16 files",
+          "note": "5,593,667 B to 2,195 B (2548x), Compact JSON, same 16 files. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": true,
+          "additive": false,
+          "overlapGroup": "cmux-33025"
+        },
+        {
+          "id": "upload-create-request-bodies",
+          "dimension": "size",
+          "metric": "Upload + create request bodies",
+          "direction": "reduction",
+          "value": 1400000,
+          "unit": "B",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: Same serialization harness",
+          "population": "Same serialization harness",
+          "note": "5,593,667 B to 4,196,499 B, Same serialization harness. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": false,
+          "additive": false,
+          "overlapGroup": "cmux-33025"
+        }
+      ],
+      "sourcePath": "work/impact/records/cmux-33025.md"
     },
     {
       "id": "cmux-33169",
@@ -831,6 +1509,101 @@
         }
       ],
       "sourcePath": "work/impact/records/cmux-32795.md"
+    },
+    {
+      "id": "cmux-33039",
+      "repository": "manaflow-ai/cmux",
+      "kind": "pull-request",
+      "number": 33039,
+      "title": "fix(chief): stream attachment originals and retain every file reference",
+      "status": "merged",
+      "happenedAt": "2026-11-03T08:04:13Z",
+      "recordedAt": "2026-11-25",
+      "areas": [
+        "performance",
+        "work"
+      ],
+      "summary": "fix(chief): stream attachment originals and retain every file reference. Measured: Peak RSS, KiB: 121,888 to 41,764 count (2.9x) (`chief_attachment_upload_memory_probe`, run above).",
+      "evidence": {
+        "label": "cmux PR 33039",
+        "url": "https://redirect.github.com/manaflow-ai/cmux/actions/runs/41593764206",
+        "basis": "PR body before/after table, before and after from the same harness: Peak RSS, KiB: 121,888 to 41,764 count (2.9x) (`chief_attachment_upload_memory_probe`, run above). Evidence: https://redirect.github.com/manaflow-ai/cmux/actions/runs/41593764206."
+      },
+      "claims": [
+        {
+          "id": "peak-rss-kib",
+          "dimension": "work",
+          "metric": "Peak RSS, KiB",
+          "direction": "reduction",
+          "value": 80100,
+          "unit": "count",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: `chief_attachment_upload_memory_probe`, run above",
+          "population": "`chief_attachment_upload_memory_probe`, run above",
+          "note": "121,888 count to 41,764 count (2.9x), `chief_attachment_upload_memory_probe`, run above. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": true,
+          "additive": false,
+          "overlapGroup": "cmux-33039"
+        }
+      ],
+      "sourcePath": "work/impact/records/cmux-33039.md"
+    },
+    {
+      "id": "cmux-33129",
+      "repository": "manaflow-ai/cmux",
+      "kind": "pull-request",
+      "number": 33129,
+      "title": "fix(cloud): stream ranged file downloads through disk",
+      "status": "merged",
+      "happenedAt": "2026-11-03T08:03:29Z",
+      "recordedAt": "2026-11-25",
+      "areas": [
+        "performance",
+        "size",
+        "latency"
+      ],
+      "summary": "fix(cloud): stream ranged file downloads through disk. Measured: Median peak RSS: 286,420 to 63,652 KiB (4.5x) (fleet run 41594823947).",
+      "evidence": {
+        "label": "cmux PR 33129",
+        "url": "https://redirect.github.com/manaflow-ai/cmux/actions/runs/41594823947",
+        "basis": "PR body before/after table, before and after from the same harness: Median peak RSS: 286,420 to 63,652 KiB (4.5x) (fleet run 41594823947); Median elapsed time: 0.53 to 0.49 s (same harness, 64 MiB + 17 bytes). Evidence: https://redirect.github.com/manaflow-ai/cmux/actions/runs/41594823947."
+      },
+      "claims": [
+        {
+          "id": "median-peak-rss",
+          "dimension": "size",
+          "metric": "Median peak RSS",
+          "direction": "reduction",
+          "value": 223000,
+          "unit": "KiB",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: fleet run 41594823947",
+          "population": "fleet run 41594823947",
+          "note": "286,420 KiB to 63,652 KiB (4.5x), fleet run 41594823947. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": true,
+          "additive": false,
+          "overlapGroup": "cmux-33129"
+        },
+        {
+          "id": "median-elapsed-time",
+          "dimension": "latency",
+          "metric": "Median elapsed time",
+          "direction": "reduction",
+          "value": 0.04,
+          "unit": "s",
+          "recurrence": "per-event",
+          "confidence": "observed",
+          "measurementWindow": "before and after from the same harness: same harness, 64 MiB + 17 bytes",
+          "population": "same harness, 64 MiB + 17 bytes",
+          "note": "0.53 s to 0.49 s, same harness, 64 MiB + 17 bytes. Recorded from the PR body's before/after table by impact/autorecord.mjs.",
+          "headline": false,
+          "additive": false,
+          "overlapGroup": "cmux-33129"
+        }
+      ],
+      "sourcePath": "work/impact/records/cmux-33129.md"
     },
     {
       "id": "cmux-33150",
