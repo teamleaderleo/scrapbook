@@ -73,3 +73,68 @@ test('direct visits start with islands and load dialogs on intent', async ({
   await expect(page.locator('article p').first()).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('indexes contain links without scripting', async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+  try {
+    await page.goto('/desk');
+    await expect(page.locator(`main a[href="${essay}"]`)).toBeVisible();
+    await page.goto('/knowledge');
+    await expect(
+      page.locator('main a[href="/knowledge/ai-systems"]')
+    ).toBeVisible();
+  } finally {
+    await page.close();
+  }
+});
+
+test('static filters survive navigation, reload and clearing', async ({
+  page,
+}) => {
+  for (const [url, label, query] of [
+    ['/desk', 'Search writing', 'godlier'],
+    ['/knowledge', 'Search concepts', 'virtual'],
+  ]) {
+    await page.goto(url);
+    await expect(page.locator('[data-site-nav-ready]')).toBeVisible();
+    const input = page.getByRole('searchbox', { name: label });
+    const list = page.locator('[data-browse-items]');
+    const links = list.locator('li a');
+    const count = await links.count();
+    expect(count).toBeGreaterThan(1);
+    await input.fill(query);
+    await expect(page).toHaveURL(new RegExp('q=' + query));
+    await expect.poll(() => links.count()).toBeLessThan(count);
+    await links.first().click();
+    await expect(page.locator('article').first()).toBeVisible();
+    await expect(page.locator('[data-island="visit"]')).toHaveCount(1);
+    await page.goBack();
+    await expect(input).toHaveValue(query);
+    await page.reload();
+    await expect(input).toHaveValue(query);
+    await list.getByRole('button', { name: 'Clear filters' }).click();
+    await expect(links).toHaveCount(count);
+  }
+});
+
+test('rehearsal notes survive a reload and stay separate per prompt', async ({
+  page,
+}) => {
+  await page.goto('/work');
+  await expect(page.locator('[data-site-nav-ready]')).toBeVisible();
+  const practice = page.locator('[data-work-deep-dive="preflight"]');
+  const draft = practice.locator('textarea');
+  await practice.locator('summary').click();
+  await draft.fill('Stored only on this device');
+  await practice.getByRole('button', { name: 'Decision' }).click();
+  await expect(draft).toHaveValue('');
+  await page.reload();
+  await expect(page.locator('[data-site-nav-ready]')).toBeVisible();
+  if (!(await draft.isVisible())) await practice.locator('summary').click();
+  await expect(draft).toHaveValue('Stored only on this device');
+  await practice.getByRole('button', { name: 'Clear' }).click();
+  await expect(draft).toHaveValue('');
+});

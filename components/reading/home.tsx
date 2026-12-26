@@ -5,7 +5,7 @@ import { ScrapbookPet } from '@/components/home/scrapbook-pet';
 import { OperatorConsole } from '@/components/operator/operator-console';
 import { island, startReading } from './shared';
 
-startReading('/');
+startReading();
 hydrateRoot(island('operator'), <OperatorConsole mode="featured" />);
 hydrateRoot(island('pet'), <ScrapbookPet />);
 createRoot(island('recent')).render(<RecentItems />);

@@ -21,9 +21,42 @@ function wrap(node, name) {
   node.parentNode = wrapper;
 }
 
+// Explicit allowlist of public route templates. A static render alone does
+// not establish that the page can be served without its Next client tree.
+const templates = new Map([
+  ['/', 'home'],
+  ['/desk/[slug]', 'essay'],
+  ['/knowledge/[...slug]', 'essay'],
+  ['/space/records/[slug]', 'essay'],
+  ['/work/preflight', 'essay'],
+  ['/atelier', 'document'],
+  ['/journal', 'document'],
+  ['/sigil-lab', 'document'],
+  ['/work/impact', 'document'],
+  ['/space/records', 'document'],
+  ['/desk', 'browse'],
+  ['/knowledge', 'browse'],
+  ['/operator', 'operator'],
+  ['/activity-lab', 'activity'],
+  ['/work', 'work'],
+  ['/time', 'time'],
+]);
+
+export function readingEntry(meta) {
+  if (meta.compute === 'static' && meta.routeType === 'page') {
+    return templates.get(meta.srcRoute);
+  }
+}
+
 // Transform only complete, public production documents. RSC payloads, route
 // handlers, dev and regeneration retain the ordinary Next implementation.
-export function readingDocument(html, page, entry, imports = []) {
+export function readingDocument(
+  html,
+  page,
+  entry,
+  imports = [],
+  route = '/desk/[slug]'
+) {
   const tree = parse(html);
   const nodes = [];
   function walk(node) {
@@ -40,6 +73,7 @@ export function readingDocument(html, page, entry, imports = []) {
   const marked = name => one(n => attr(n, name) !== undefined);
   const body = one(n => n.tagName === 'body');
   const nav = marked('data-site-nav');
+  body.attrs.push({ name: 'data-reading-route', value: route });
   // Keep the original synchronous theme bootstrap for first paint.
   const theme = one(
     n =>
@@ -69,11 +103,20 @@ export function readingDocument(html, page, entry, imports = []) {
     replace(shelf, recent, shelf);
     wrap(marked('data-operator-console'), 'operator');
     wrap(marked('data-scrapbook-pet'), 'pet');
-  } else {
-    one(n => n.tagName === 'article');
+  } else if (page === 'essay') {
+    if (route !== '/work/preflight') one(n => n.tagName === 'article');
     body.childNodes.push(
       ...parseFragment('<div hidden data-island="visit"></div>').childNodes
     );
+  }
+  if (page === 'operator') wrap(marked('data-operator-console'), 'operator');
+  if (page === 'activity') wrap(marked('data-activity-study'), 'activity');
+  if (page === 'time') wrap(marked('data-time-visualizer'), 'time');
+  if (page === 'browse') marked('data-browse-items');
+  if (page === 'work') {
+    const practices = nodes.filter(n => attr(n, 'data-work-deep-dive'));
+    if (!practices.length) throw new Error('Missing practice controls');
+    for (const node of practices) wrap(node, 'practice');
   }
   wrap(nav, 'nav');
   for (const node of nodes) {
@@ -134,10 +177,9 @@ export async function buildReadingPages(root) {
   );
   const result = await build({
     absWorkingDir: root,
-    entryPoints: [
-      'components/reading/home.tsx',
-      'components/reading/essay.tsx',
-    ],
+    entryPoints: [...new Set(templates.values())].map(
+      name => `components/reading/${name}.tsx`
+    ),
     outdir: '.next/static/reading',
     entryNames: '[name]-[hash]',
     bundle: true,
@@ -188,7 +230,10 @@ export async function buildReadingPages(root) {
     console.log(
       `${page} initial JS: ${bytes} decoded, ${compressed} gzip bytes`
     );
-    if (compressed > (page === 'home' ? 100000 : 50000) || bytes > 300000) {
+    if (
+      compressed > (page === 'home' || page === 'time' ? 100000 : 50000) ||
+      bytes > 300000
+    ) {
       throw new Error(`Reading budget exceeded for ${page}`);
     }
     entries[page] = { src: asset(file), imports: files.slice(1).map(asset) };
@@ -197,12 +242,11 @@ export async function buildReadingPages(root) {
     throw new Error('Missing reading bundles');
   let count = 0;
   for (const [route, meta] of Object.entries(routes)) {
-    if (
-      meta.compute !== 'static' ||
-      (route !== '/' && !/^\/desk\/[a-z0-9-]+$/.test(route))
-    )
-      continue;
-    const page = route === '/' ? 'home' : 'essay';
+    const page = readingEntry(meta);
+    if (!page) continue;
+    if (!/^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/.test(route)) {
+      throw new Error(`Unexpected reading path: ${route}`);
+    }
     const file = path.join(
       next,
       'server/app',
@@ -212,7 +256,8 @@ export async function buildReadingPages(root) {
       await readFile(file, 'utf8'),
       page,
       entries[page].src,
-      entries[page].imports
+      entries[page].imports,
+      meta.srcRoute
     );
     await writeFile(file, html);
     count++;

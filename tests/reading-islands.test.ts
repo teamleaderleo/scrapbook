@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { readingDocument } from '../scripts/reading-islands.mjs';
+import { readingDocument, readingEntry } from '../scripts/reading-islands.mjs';
 
 const shell = (content: string) => `<!doctype html><html><head>
 <title>Reading</title><link rel="stylesheet" href="/styles.css">
@@ -53,4 +53,40 @@ it('stops the build on unrecognized interactive scripts or missing anchors', () 
   expect(() => readingDocument(shell(''), 'home', '/home.js')).toThrow(
     /Expected one/
   );
+});
+
+it('requires a known route template and a complete static page', () => {
+  const page = {
+    srcRoute: '/knowledge/[...slug]',
+    compute: 'static',
+    routeType: 'page',
+  };
+  expect(readingEntry(page)).toBe('essay');
+  expect(readingEntry({ ...page, srcRoute: '/space/records/[slug]' })).toBe(
+    'essay'
+  );
+  for (const compute of ['blocking', 'resuming']) {
+    expect(readingEntry({ ...page, compute })).toBeUndefined();
+  }
+  expect(readingEntry({ ...page, routeType: 'route' })).toBeUndefined();
+  for (const srcRoute of [
+    '/space',
+    '/machine-health/access',
+    '/practice',
+    '/unknown',
+  ]) {
+    expect(readingEntry({ ...page, srcRoute })).toBeUndefined();
+  }
+});
+
+it('retains the route template for analytics and limits history to reading entries', () => {
+  const output = readingDocument(
+    shell('<h1>Journal</h1>'),
+    'document',
+    '/doc.js',
+    [],
+    '/journal'
+  );
+  expect(output).toContain('data-reading-route="/journal"');
+  expect(output).not.toContain('data-island="visit"');
 });

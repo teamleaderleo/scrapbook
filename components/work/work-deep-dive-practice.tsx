@@ -137,6 +137,8 @@ export function WorkDeepDivePractice({
     <details
       className="group mt-7 border-y border-border"
       data-work-deep-dive={recordId}
+      data-project-title={title}
+      data-project-reversal={reversal}
     >
       <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
         <span>

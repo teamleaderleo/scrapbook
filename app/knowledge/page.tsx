@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import Link from 'next/link';
 import ViewportPageShell from '@/components/viewport-page-shell';
 import { MarkdownContent } from '@/components/space/markdown-content';
@@ -41,15 +40,9 @@ export default async function KnowledgePage() {
           )}
         </header>
         <div className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
-          <Suspense
-            fallback={
-              <p className="py-8 text-sm text-muted-foreground">
-                Loading concepts…
-              </p>
-            }
-          >
+          <div className="contents" data-browse-items={JSON.stringify(index.trunks)}>
             <KnowledgeBrowser trunks={index.trunks} />
-          </Suspense>
+          </div>
           <aside className="border-t border-border pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
             {readingPath.length > 0 && (
               <section aria-label="Suggested reading">
