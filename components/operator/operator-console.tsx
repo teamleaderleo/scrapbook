@@ -216,12 +216,12 @@ export function OperatorConsole({
               <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                 Copy into a chat
               </p>
-              <h1
+              <h2
                 id="operator-console-title"
                 className="mt-0.5 truncate text-lg font-bold tracking-[-0.025em] sm:text-xl"
               >
                 Operator phrases
-              </h1>
+              </h2>
             </div>
             <Link
               prefetch={false}

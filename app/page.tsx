@@ -25,7 +25,7 @@ import styles from './page.module.css';
 export const metadata: Metadata = {
   title: 'Leo · Scrapbook',
   description:
-    'Operator tools, current writing and learning, code practice, and Scrapbook rooms.',
+    'Leo Li’s essays, software projects, studies and sketches.',
   alternates: { canonical: '/' },
 };
 
@@ -155,14 +155,35 @@ export default function Page() {
         data-home-paper-grid
       />
 
-      <div className="relative mx-auto flex min-h-[calc(100dvh-3rem)] w-full max-w-7xl flex-col justify-start gap-10 px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
-        <OperatorConsole mode="featured" />
+      <div className="relative mx-auto flex min-h-[calc(100dvh-3rem)] w-full max-w-6xl flex-col justify-start gap-6 px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
+        <header className={styles.masthead}>
+          <div>
+            <h1>Leo Li’s <em>Scrapbook</em></h1>
+            <p>
+              I <Link prefetch={false} href="/desk">write</Link>,{' '}
+              <Link prefetch={false} href="/atelier">draw</Link>, and{' '}
+              <Link prefetch={false} href="/work">build software</Link>.
+            </p>
+          </div>
+          <svg viewBox="0 0 310 106" aria-hidden="true" fill="none">
+            <path d="M3 83C62 37 128 56 102 82C80 104 52 61 103 41S165 79 210 52"
+              stroke="currentColor" strokeDasharray="4 5" strokeWidth="1.4" />
+            <g stroke="#60291f" strokeLinejoin="round" strokeWidth="1.4">
+              <path fill="#f7b292" d="m179 38 119-30-61 82-16-34z"/>
+              <path fill="#a44132" d="m221 56-8 21 85-69z"/>
+              <path fill="#762f25" d="m213 77 20-12-12-9z"/>
+              <path fill="#de6446" d="m221 56 77-48-61 82z"/>
+              <path fill="#ffe1c3" d="m208 50 90-42-77 48-8 21z"/>
+            </g>
+          </svg>
+        </header>
 
         <div className="flex min-w-0 flex-col gap-6 sm:gap-8">
           <RecentItems />
           <Suspense fallback={null}>
             <HomeNowShelf />
           </Suspense>
+          <OperatorConsole mode="featured" />
           <HomeTools />
           <HomeRepositories />
 

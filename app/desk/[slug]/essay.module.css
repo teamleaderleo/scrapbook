@@ -1,0 +1,54 @@
+.sheet {
+  width: min(100% - 2.25rem, 50rem);
+  margin-inline: auto;
+  padding: 1rem 0 6rem;
+  overflow-wrap: anywhere;
+}
+.heading { padding-top: clamp(1.5rem, 4vw, 3.25rem); }
+.heading h1 {
+  font: 500 clamp(2.55rem, 6vw, 4.8rem)/1.03 Georgia, serif;
+  letter-spacing: -.044em;
+  text-wrap: balance;
+  margin-top: .75rem;
+}
+.heading dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin: 1.3rem 0 .9rem;
+  font-size: .78rem;
+  color: hsl(var(--muted-foreground));
+}
+.heading dl div { display: flex; gap: .25rem; }
+.heading dd { color: hsl(var(--foreground)); }
+.tools { min-height: 46px; border-block: 1px solid hsl(var(--border)); }
+.tools > div { display: flex; flex-wrap: wrap; }
+.tools button { min-height: 44px; padding-inline: .66rem; font-size: .82rem; }
+.tools button:hover { text-decoration: underline; }
+.tools button[aria-pressed=true] { font-weight: 650; box-shadow: inset 0 -2px currentColor; }
+.tools button:last-child { margin-left: auto; }
+.article { margin: 2rem auto; max-width: 42rem; }
+.article [data-essay-body] {
+  font: clamp(1.125rem, 1.4vw, 1.25rem)/1.7 Georgia, serif;
+  color: hsl(var(--foreground));
+  hanging-punctuation: first last;
+}
+.sheet[data-edition=Large] [data-essay-body] { font-size: 1.5rem; }
+.sheet[data-edition=Sans] [data-essay-body] { font-family: inherit; font-size: 1.1rem; }
+.article [data-essay-body] > * { scroll-margin-top: 5rem; }
+.article [data-essay-body] :is(p,li) { line-height: inherit; }
+.article [data-essay-body] p { margin-block: 1.05em; }
+.article [data-essay-body] a { text-underline-offset: .16em; text-decoration-thickness: 1px; }
+.article [data-essay-body] :is(h2,h3) { text-wrap: balance; }
+.article [data-essay-body] table { display: block; overflow-x: auto; }
+@media print {
+  .page [data-site-nav], .sheet > div:first-child, .tools,
+  .article > section { display: none; }
+  .sheet, .article { width: auto; max-width: none; padding: 0; }
+  .heading h1 { font-size: 28pt; }
+  .sheet [data-essay-body] { font-size: 12pt !important; }
+  .sheet, .sheet * { color: black !important; background: white !important; }
+  .article pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .article :is(h2,h3) { break-after: avoid; }
+  .article p { orphans: 3; widows: 3; }
+}
