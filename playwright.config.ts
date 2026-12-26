@@ -21,7 +21,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: production ? 'pnpm start' : 'pnpm dev',
+    command: production ? 'pnpm start -H 127.0.0.1' : 'pnpm dev',
     url: 'http://127.0.0.1:3000',
     reuseExistingServer: !production && !isAutomatedRun,
     timeout: 120_000,
