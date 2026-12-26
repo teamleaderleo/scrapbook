@@ -84,7 +84,7 @@ const entries: BotDeskEntry[] = [
     topics: ['AI', 'NVIDIA', 'internet culture', 'memes', 'satire'],
     revision: 3,
     revisionSummary:
-      'November 12 factual update: recorded Huang's confirmed resignation, Kress's interim appointment, and the transition from speculation to succession.',
+      "November 12 factual update: recorded Huang's confirmed resignation, Kress's interim appointment, and the transition from speculation to succession.",
     sourcePath: 'desk/the-leather-jacket-is-load-bearing.md',
     sourceRepository: 'teamleaderleo/scrapbook',
   },
@@ -103,7 +103,7 @@ const entries: BotDeskEntry[] = [
     topics: ['AI', 'satire', 'romance', 'robotics', 'NVIDIA'],
     revision: 3,
     revisionSummary:
-      'November 12 postscript: contrasted Nvidia's confirmed CEO transition with the fictional android-wife timeline, preserving the original FP16 finale.',
+      "November 12 postscript: contrasted Nvidia's confirmed CEO transition with the fictional android-wife timeline, preserving the original FP16 finale.",
     sourcePath: 'desk/for-you-my-love-i-would-never-quantize.md',
     sourceRepository: 'teamleaderleo/scrapbook',
   },
