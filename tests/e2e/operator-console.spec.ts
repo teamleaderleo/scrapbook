@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { operatorPhrases } from '../../lib/operator-phrases';
 
-test('homepage keeps operator phrases compact and activity close at hand', async ({
+test('homepage keeps copy tools between current work and shortcuts', async ({
   context,
   page,
 }) => {
@@ -31,12 +31,11 @@ test('homepage keeps operator phrases compact and activity close at hand', async
   const operatorHeight = await console.evaluate(
     element => element.getBoundingClientRect().height
   );
-  const activityTop = await page
-    .locator('#home-activity-title')
-    .evaluate(element => element.getBoundingClientRect().top);
-  expect(operatorTop).toBeLessThan(activityTop);
+  const shelf = await page.locator('[data-home-now-shelf]').boundingBox();
+  const tools = await page.locator('[data-home-tools]').boundingBox();
+  expect(operatorTop).toBeGreaterThanOrEqual(shelf!.y + shelf!.height);
   expect(operatorHeight).toBeLessThanOrEqual(390);
-  expect(activityTop).toBeLessThan(520);
+  expect(operatorTop + operatorHeight).toBeLessThanOrEqual(tools!.y);
 });
 
 test('full operator page exposes grouped phrases and the lazy one-link path', async ({

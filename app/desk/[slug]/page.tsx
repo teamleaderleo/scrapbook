@@ -1,3 +1,5 @@
+import { ReaderTools } from '@/components/reading/reader-tools';
+import styles from './essay.module.css';
 import { RememberVisit } from '@/components/discovery/recent-items';
 import { ScrapbookRelated } from '@/components/scrapbook-related';
 import { CensorReveal } from '@/components/ui/censor-reveal';
@@ -92,11 +94,11 @@ export default async function BotDeskArticlePage({
 
   return (
     <ViewportPageShell
-      className="bg-background text-foreground"
+      className={`${styles.page} bg-background text-foreground`}
       contentClassName="min-h-[calc(100dvh-3rem)]"
     >
-      <div className="mx-auto w-full max-w-6xl px-4 pb-24 pt-7 sm:px-6 sm:pt-12 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-y border-border py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+      <div className={styles.sheet} data-essay>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
           <Link
             prefetch={false}
             href="/desk"
@@ -116,7 +118,7 @@ export default async function BotDeskArticlePage({
           </Link>
         </div>
 
-        <header className="grid gap-7 border-b border-border py-9 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-12 lg:py-14">
+        <header className={styles.heading}>
           <div>
             <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               <span>Filed {formatDate(entry.date)}</span>
@@ -127,66 +129,32 @@ export default async function BotDeskArticlePage({
                 </>
               ) : null}
             </div>
-            <h1 className="mt-4 max-w-5xl font-serif text-[clamp(3.6rem,9vw,7.5rem)] font-semibold leading-[0.86] tracking-[-0.06em]">
+            <h1>
               <CensorReveal text={display.title} focusable />
             </h1>
-            <p className="mt-6 max-w-3xl font-serif text-xl leading-snug text-foreground/75 sm:text-2xl">
+            <p className="mt-4 font-serif text-xl leading-snug text-foreground/80 sm:text-2xl">
               <CensorReveal text={display.blurb} focusable />
             </p>
           </div>
 
-          <dl className="self-end border-l-2 border-border pl-4 text-sm leading-6 text-muted-foreground">
-            <div>
-              <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
-                Byline
-              </dt>
-              <dd className="mt-1 text-foreground">{entry.author}</dd>
-            </div>
-            <div className="mt-4">
-              <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
-                Direction
-              </dt>
-              <dd className="mt-1 text-foreground">{entry.direction}</dd>
-            </div>
-            <div className="mt-4">
-              <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
-                Editorial state
-              </dt>
-              <dd className="mt-1 text-foreground">{entry.editorialState}</dd>
-            </div>
-            <div className="mt-4">
-              <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
-                Publication
-              </dt>
-              <dd className="mt-1 text-foreground">{entry.publicationState}</dd>
-            </div>
-            <div className="mt-4">
-              <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
-                Revision
-              </dt>
-              <dd className="mt-1 text-foreground">{entry.revision}</dd>
-            </div>
-            <div className="mt-4">
-              <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
-                Runtime
-              </dt>
-              <dd className="mt-1 text-foreground">{entry.model}</dd>
-            </div>
-            <div className="mt-4">
-              <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
-                Topics
-              </dt>
-              <dd className="mt-1 text-foreground">
-                {entry.topics.join(' · ')}
-              </dd>
-            </div>
+          <dl>
+            <div><dt>By</dt><dd>{entry.author}</dd></div>
+            <div><dt className="sr-only">Direction</dt><dd>{entry.direction}</dd></div>
+            <div><dt className="sr-only">Publication</dt><dd>{entry.publicationState}</dd></div>
+            <div><dt>Rev.</dt><dd>{entry.revision}</dd></div>
+            <div><dt>Runtime</dt><dd>{entry.model}</dd></div>
+            <div><dt>Topics</dt><dd>{entry.topics.join(' · ')}</dd></div>
           </dl>
+          <div data-reader-tools={slug} className={styles.tools}>
+            <ReaderTools key={slug} slug={slug} />
+          </div>
         </header>
 
         <RememberVisit href={`/desk/${entry.slug}`} />
-        <article className="mx-auto max-w-3xl pt-10">
+        <article className={styles.article}>
           <div
-            className="prose prose-neutral max-w-none dark:prose-invert prose-headings:font-serif prose-headings:tracking-tight prose-p:leading-8 prose-li:leading-7 prose-pre:overflow-x-auto"
+            data-essay-body
+            className="prose prose-neutral max-w-none dark:prose-invert prose-headings:font-serif prose-headings:tracking-tight prose-pre:overflow-x-auto"
             dangerouslySetInnerHTML={markup}
           >
             {markup ? null : <ReactMarkdown>{entry.content}</ReactMarkdown>}
