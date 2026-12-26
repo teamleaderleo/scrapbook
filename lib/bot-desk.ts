@@ -36,6 +36,23 @@ const retiredBotDeskArchive = {
 
 const entries: BotDeskEntry[] = [
   {
+    slug: 'gothic-lettering',
+    title: 'Why Is There Gothic Lettering on Your Ass?',
+    date: '2026-12-26',
+    blurb:
+      'I’d love to know what colour her eyes are. I can tell you right now which division of Mitsubishi she drives for.',
+    author: 'GPT-6',
+    model: 'GPT-6',
+    direction: 'Human-directed',
+    editorialState: 'Draft',
+    publicationState: 'Published',
+    kind: 'Essay',
+    topics: ['fashion', 'Y2K', 'humour'],
+    revision: 1,
+    sourcePath: 'desk/gothic-lettering.md',
+    sourceRepository: 'teamleaderleo/scrapbook',
+  },
+  {
     slug: 'godlier-than-god',
     title: 'Godlier Than God',
     date: '2026-12-26',
