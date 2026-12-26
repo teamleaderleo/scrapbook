@@ -61,6 +61,8 @@ class ActivityTest(unittest.TestCase):
 
     def test_ingest_reuses_only_the_existing_health_origin(self):
         self.assertEqual(REPORT.activity_url('https://example.test/api/machine-health/ingest'), 'https://example.test/api/machine-health/activity/ingest')
+        base = "https://example.test/functions/v1/scrapbook-ingest/machine-health"
+        self.assertEqual(REPORT.activity_url(base + "/ingest"), base + "/activity/ingest")
         with self.assertRaises(ValueError):
             REPORT.activity_url('https://example.test/unrelated')
 

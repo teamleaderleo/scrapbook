@@ -512,9 +512,10 @@ def collect(sample_seconds: float = 2.0) -> dict[str, Any]:
 
 def activity_url(value: str) -> str:
     parsed = urlsplit(value)
-    if parsed.path.rstrip("/") != "/api/machine-health/ingest":
+    path = parsed.path.rstrip("/")
+    if path not in {"/api/machine-health/ingest", "/functions/v1/scrapbook-ingest/machine-health/ingest"}:
         raise ValueError("Expected the existing machine health ingest URL")
-    return urlunsplit((parsed.scheme, parsed.netloc, "/api/machine-health/activity/ingest", "", ""))
+    return urlunsplit((parsed.scheme, parsed.netloc, path.removesuffix("/ingest") + "/activity/ingest", "", ""))
 
 
 def deliver(report, send, state: Path):
