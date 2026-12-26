@@ -30,7 +30,8 @@ function ReadingReady() {
   return null;
 }
 
-export function startReading(route: '/' | '/desk/[slug]') {
+export function startReading() {
+  const route = document.body.dataset.readingRoute!;
   hydrateRoot(
     island('nav'),
     <ThemeProvider

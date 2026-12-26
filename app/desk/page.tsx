@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import ViewportPageShell from '@/components/viewport-page-shell';
 import { WorkbenchBrowser } from '@/components/discovery/workbench-browser';
 import { botDeskEntries } from '@/lib/bot-desk';
@@ -39,15 +38,9 @@ export default function BotDeskPage() {
             Evidence journal
           </Link>
         </header>
-        <Suspense
-          fallback={
-            <p className="py-8 text-sm text-muted-foreground">
-              Loading writing…
-            </p>
-          }
-        >
+        <div className="contents" data-browse-items={JSON.stringify(entries)}>
           <WorkbenchBrowser entries={entries} />
-        </Suspense>
+        </div>
       </div>
     </ViewportPageShell>
   );

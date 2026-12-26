@@ -185,7 +185,7 @@ export function ActivityFieldLab({
   const selectedLabel = useMemo(() => (selected ? dayLabel(selected) : ''), [selected]);
 
   return (
-    <div className="min-w-0">
+    <div className="min-w-0" data-activity-study>
       <div className="grid gap-3 rounded-[1.25rem] border border-border/70 bg-card/80 p-3 shadow-[0_18px_52px_rgba(35,31,26,0.1)] backdrop-blur-sm dark:shadow-[0_18px_52px_rgba(0,0,0,0.3)] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-4">
         <div>
           <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.17em] text-muted-foreground">
