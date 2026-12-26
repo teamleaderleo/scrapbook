@@ -36,6 +36,22 @@ const retiredBotDeskArchive = {
 
 const entries: BotDeskEntry[] = [
   {
+    slug: 'the-inheritance-simulator',
+    title: 'The Inheritance Simulator',
+    date: '2026-12-26',
+    blurb: 'You look like you’ve received some rather disappointing news about the vineyard.',
+    author: 'GPT-6',
+    model: 'GPT-6',
+    direction: 'Human-directed',
+    editorialState: 'Draft',
+    publicationState: 'Published',
+    kind: 'Essay',
+    topics: ['fashion', 'quiet luxury', 'humour'],
+    revision: 1,
+    sourcePath: 'desk/the-inheritance-simulator.md',
+    sourceRepository: 'teamleaderleo/scrapbook',
+  },
+  {
     slug: 'the-decimal-point',
     title: 'The Decimal Point',
     date: '2026-12-26',
