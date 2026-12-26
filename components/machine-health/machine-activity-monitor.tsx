@@ -540,7 +540,7 @@ function Readout({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function MachineActivityMonitor() {
+export function MachineActivityMonitor({ hasPrivateAccess }: { hasPrivateAccess: boolean }) {
   const [data, setData] = useState<ActivityMonitorData | null>(null);
   const [error, setError] = useState(false);
   const [now, setNow] = useState(0);
@@ -551,19 +551,28 @@ export function MachineActivityMonitor() {
     let failures = 0;
     let timer: ReturnType<typeof setTimeout>;
     let controller: AbortController | undefined;
-    const load = async () => {
+    let owner = hasPrivateAccess;
+    const load = async (checkSession = false) => {
       clearTimeout(timer);
       if (stopped || pending || document.visibilityState !== 'visible') return;
       pending = true;
       controller = new AbortController();
       const timeout = setTimeout(() => controller?.abort(), 10000);
       try {
-        const response = await fetch('/api/machine-health/activity', {
-          cache: 'no-store',
-          signal: controller.signal,
-        });
-        if (!response.ok) throw new Error('Activity unavailable');
-        const next: ActivityMonitorData = await response.json();
+        const signal = controller.signal;
+        const read = async () => {
+          const response = owner || checkSession
+            ? await fetch('/api/machine-health/activity', { cache: 'no-store', signal })
+            : await fetch('/api/machine-health/activity/public', { credentials: 'omit', signal });
+          if (!response.ok) throw new Error('Activity unavailable');
+          return (await response.json()) as ActivityMonitorData;
+        };
+        // Serialize simultaneous public reads so other tabs reuse the browser cache.
+        // Private responses always stay inside the requesting tab.
+        const next = !owner && !checkSession && navigator.locks
+          ? await navigator.locks.request('scrapbook-public-activity', { signal }, read)
+          : await read();
+        owner = next.privateAccess;
         if (!stopped) {
           setData(next);
           setError(false);
@@ -584,10 +593,10 @@ export function MachineActivityMonitor() {
       }
     };
     const visibility = () => {
-      if (document.visibilityState === 'visible') void load();
+      if (document.visibilityState === 'visible') void load(true);
       else clearTimeout(timer);
     };
-    void load();
+    void load(revision > 0);
     const ageTimer = setInterval(() => {
       if (document.visibilityState === 'visible') setNow(Date.now());
     }, 15000);
@@ -599,7 +608,7 @@ export function MachineActivityMonitor() {
       clearInterval(ageTimer);
       document.removeEventListener('visibilitychange', visibility);
     };
-  }, [revision]);
+  }, [revision, hasPrivateAccess]);
   return (
     <ActivityMonitorView
       data={data}

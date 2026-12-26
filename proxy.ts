@@ -20,9 +20,22 @@ export const config = {
   matcher: [
     { source: '/', has: [{ type: 'query', key: 'code' }] },
     '/auth/:path*',
-    '/space/:path*',
-    '/machine-health/:path*',
-    '/api/machine-health/activity',
-    '/api/machine-health/agent-usage/summary',
+    // Supabase SSR can split a session across numbered cookies. Next requires literal matchers.
+    {
+      source: '/space/:path*',
+      has: [{ type: 'header', key: 'cookie', value: '.*sb-[^=;]+-auth-token.*' }],
+    },
+    {
+      source: '/machine-health/:path*',
+      has: [{ type: 'header', key: 'cookie', value: '.*sb-[^=;]+-auth-token.*' }],
+    },
+    {
+      source: '/api/machine-health/activity',
+      has: [{ type: 'header', key: 'cookie', value: '.*sb-[^=;]+-auth-token.*' }],
+    },
+    {
+      source: '/api/machine-health/agent-usage/summary',
+      has: [{ type: 'header', key: 'cookie', value: '.*sb-[^=;]+-auth-token.*' }],
+    },
   ],
 };

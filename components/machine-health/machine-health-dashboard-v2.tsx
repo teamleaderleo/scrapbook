@@ -319,7 +319,7 @@ export function MachineHealthDashboard({
       </header>
 
       <MachineDeviceProvider>
-        <MachineActivityMonitor />
+        <MachineActivityMonitor hasPrivateAccess={hasPrivateAccess} />
 
         <MachineHealthOverview
           samples={publicSamples}
