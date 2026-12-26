@@ -67,3 +67,9 @@ The default browser smoke file is intentionally tiny. The larger specs under `te
 `pnpm ci:local` runs install, lint, Vitest, the production build, and `git diff --check`. The build owns TypeScript validation here too, so local verification does not immediately repeat the same project-wide type analysis with a separate command.
 
 Use `pnpm typecheck` directly when a type-only feedback loop is what you want. Browser work is a separate deliberate command.
+
+## Static reading documents
+
+A full production build compiles the homepage and prerendered Workbench articles into HTML with small Preact islands. The build uses the existing React components, CSS, metadata and article markup. Only direct document loads use these bundles. App Router transitions, development, runtime regeneration and all other routes keep Next's rendering path. Links from a reading document use browser navigation.
+
+The conversion depends on the Next prerender manifest, streamed shelf placeholders and theme bootstrap. On a Next or theme upgrade, verify the production build, direct loads with and without scripting, keyboard search, Atlas, clipboard, theme, recent visits and Scraplet. The build rejects unknown scripts and enforces the initial compressed script budgets (100 KB home, 50 KB article). Set `SCRAPBOOK_READING_ISLANDS=0` for a full build with the original renderer.

@@ -433,6 +433,8 @@ export function NavigationFeedback() {
     window.addEventListener(NAVIGATION_CANCEL_EVENT, cancelProgrammaticNavigation);
     window.addEventListener(NAVIGATION_ERROR_EVENT, failProgrammaticNavigation);
     window.addEventListener('popstate', startHistoryNavigation);
+    // Document links commit by unloading instead of changing usePathname.
+    window.addEventListener('pagehide', settleNavigation);
 
     return () => {
       document.removeEventListener('pointerover', prefetchFromEvent, true);
@@ -443,6 +445,7 @@ export function NavigationFeedback() {
       window.removeEventListener(NAVIGATION_CANCEL_EVENT, cancelProgrammaticNavigation);
       window.removeEventListener(NAVIGATION_ERROR_EVENT, failProgrammaticNavigation);
       window.removeEventListener('popstate', startHistoryNavigation);
+      window.removeEventListener('pagehide', settleNavigation);
     };
   }, [
     beginNavigation,
@@ -451,6 +454,7 @@ export function NavigationFeedback() {
     clearPhaseTimers,
     freezeProgressAnimation,
     router,
+    settleNavigation,
   ]);
 
   useEffect(
