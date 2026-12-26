@@ -91,9 +91,9 @@ At a quarter past nine John comes back from the bar beaming. Three separate peop
 
 “Liz, Sophie and Tom.”
 
-“Tom’s going out with Sophie.”
+“Who told Tom?”
 
-“Yeah?”
+“Sophie.”
 
 “And who did Sophie get it off?”
 
@@ -151,6 +151,8 @@ A brief silence.
 
 **NOBODY’S TOLD HIM. IT’S A THEOREM.**
 
+Mathematicians call this the handshaking lemma. I appreciate their discretion.
+
 At twenty past eleven Alice goes home. John, who’s spent the better part of the evening trying to establish whether she likes him, is inconsolable.
 
 “Right,” says Darren, pulling up a stool. “Suppose, for the sake of argument, she does fancy you.”
@@ -161,4 +163,4 @@ At twenty past eleven Alice goes home. John, who’s spent the better part of th
 
 I’ve seen students struggle with proof by contradiction. John’s the first I’ve seen go straight from the hypothesis to the absurdity on the strength of his self-esteem alone.
 
-And tomorrow morning, when his daughter asks him for help with her algebra homework, he will smile sheepishly and explain that he’s always been more of a people person.
+And tomorrow morning, when Darren’s daughter asks him for help with her algebra homework, he will smile sheepishly and explain that he’s always been more of a people person.
