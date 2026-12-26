@@ -1,5 +1,5 @@
 import './paper-creature.css';
-import { cn } from '@/lib/utils';
+import { clsx } from 'clsx';
 
 export type PaperCreaturePose =
   | 'idle'
@@ -28,7 +28,7 @@ const sizeClasses = {
 export function PaperCreature({
   pose = 'idle',
   size = 'md',
-  className,
+  className = 'relative',
   label = 'Scraplet, a small paper dinosaur',
   animateKey,
 }: PaperCreatureProps) {
@@ -40,8 +40,8 @@ export function PaperCreature({
       role="img"
       aria-label={label}
       data-pose={pose}
-      className={cn(
-        'relative inline-block shrink-0',
+      className={clsx(
+        'inline-block shrink-0',
         sizeClasses[size],
         className
       )}

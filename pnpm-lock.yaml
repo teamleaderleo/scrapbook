@@ -159,15 +159,24 @@ importers:
       dotenv:
         specifier: ^16.6.1
         version: 16.6.1
+      esbuild:
+        specifier: 0.25.11
+        version: 0.25.11
       eslint:
         specifier: ^9.39.4
         version: 9.39.4(jiti@2.4.2)
       eslint-config-next:
         specifier: 16.3.2
         version: 16.3.2(@typescript-eslint/parser@8.63.0(eslint@9.39.4(jiti@2.4.2))(typescript@5.2.2))(eslint@9.39.4(jiti@2.4.2))(typescript@5.2.2)
+      parse5:
+        specifier: 8.0.1
+        version: 8.0.1
       playwright:
         specifier: ^1.56.1
         version: 1.56.1
+      preact:
+        specifier: 10.29.0
+        version: 10.29.0
       vitest:
         specifier: ^3.2.4
         version: 3.2.4(@types/debug@4.1.12)(@types/node@24.6.2)(jiti@2.4.2)(jsdom@27.0.1(bufferutil@4.0.9)(utf-8-validate@6.0.5))(yaml@2.8.1)
@@ -3250,6 +3259,9 @@ packages:
     resolution: {integrity: sha512-Jtc2612XINuBjIl/QTWsV5UvE8UHuNblcO3vVADSrKsrc6RqGX6lOW1cEo3CM2v0XG4Nat8nI+YM7/f26VxXLw==}
     engines: {node: '>=12'}
 
+  preact@10.29.0:
+    resolution: {integrity: sha512-wSAGyk2bYR1c7t3SZ3jHcM6xy0lcBcDel6lODcs9ME6Th++Dx2KU+6D3HD8wMMKGA8Wpw7OMd3/4RGzYRpzwRg==}
+
   prelude-ls@1.2.1:
     resolution: {integrity: sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==}
     engines: {node: '>= 0.8.0'}
@@ -5859,8 +5871,7 @@ snapshots:
 
   entities@4.5.0: {}
 
-  entities@8.0.0:
-    optional: true
+  entities@8.0.0: {}
 
   es-abstract-get@1.0.0:
     dependencies:
@@ -7255,7 +7266,6 @@ snapshots:
   parse5@8.0.1:
     dependencies:
       entities: 8.0.0
-    optional: true
 
   path-exists@4.0.0: {}
 
@@ -7348,6 +7358,8 @@ snapshots:
       source-map-js: 1.2.1
 
   postgres@3.4.7: {}
+
+  preact@10.29.0: {}
 
   prelude-ls@1.2.1: {}
 

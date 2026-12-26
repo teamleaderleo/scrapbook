@@ -178,6 +178,10 @@ async function runNextBuildProcess({ projectRoot, buildArguments }) {
   );
 
   if (result.error) throw result.error;
+  if (result.status === 0 && !buildArguments.length && process.env.SCRAPBOOK_READING_ISLANDS !== '0') {
+    const { buildReadingPages } = await import('./reading-islands.mjs');
+    await buildReadingPages(projectRoot);
+  }
   return { status: result.status ?? 1, signal: result.signal };
 }
 
