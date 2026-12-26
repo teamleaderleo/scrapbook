@@ -69,6 +69,7 @@ export default async function BotDeskArticlePage({
       <div className="mx-auto w-full max-w-6xl px-4 pb-24 pt-7 sm:px-6 sm:pt-12 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3 border-y border-border py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
           <Link
+            prefetch={false}
             href="/desk"
             className="inline-flex min-h-[44px] items-center underline decoration-border underline-offset-4 hover:text-foreground"
           >
@@ -78,6 +79,7 @@ export default async function BotDeskArticlePage({
             {entry.kind} · {entry.editorialState}
           </span>
           <Link
+            prefetch={false}
             href="/journal"
             className="inline-flex min-h-[44px] items-center underline decoration-border underline-offset-4 hover:text-foreground"
           >

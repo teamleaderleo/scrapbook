@@ -91,7 +91,7 @@ function AtlasLink({
   const link = (
     <Link
       href={item.href}
-      prefetch={item.external ? false : true}
+      prefetch={false}
       target={item.external ? '_blank' : undefined}
       rel={item.external ? 'noopener noreferrer' : undefined}
       aria-current={active ? 'page' : undefined}

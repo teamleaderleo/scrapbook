@@ -1,5 +1,7 @@
 'use client';
 
+import { timeBuckets } from './time-buckets';
+
 import type {
   CodexTokenSample,
   CodexTokenSource,
@@ -124,7 +126,12 @@ export function buildActivityBins(
     if (sample.codexUsageWindowStartedAt)
       codexByWindow.set(sample.codexUsageWindowStartedAt, sample);
   }
-  const codexSamples = [...codexByWindow.values()];
+  const codexWindows = timeBuckets(
+    [...codexByWindow.values()],
+    row => row.codexUsageWindowStartedAt ?? '',
+    start,
+    RANGE_CONFIG[range]
+  );
   const rebootTimestamps = new Set(
     ordered
       .filter(
@@ -134,13 +141,10 @@ export function buildActivityBins(
       .map(sample => sample.checkedAt)
   );
 
-  return Array.from({ length: bins }, (_, index) => {
+  const resources = timeBuckets(samples, row => row.checkedAt, start, RANGE_CONFIG[range]);
+  return resources.map((included, index) => {
     const binStart = start + index * binMs;
     const binEnd = binStart + binMs;
-    const included = samples.filter(sample => {
-      const checkedAt = Date.parse(sample.checkedAt);
-      return checkedAt >= binStart && checkedAt < binEnd;
-    });
     const graphicsClocks = included
       .map(sample => sample.graphicsClockMhz)
       .filter((value): value is number => value !== null);
@@ -152,12 +156,7 @@ export function buildActivityBins(
     const pressure = included
       .map(sample => sample.pressurePercent)
       .filter((value): value is number => value !== null);
-    const includedCodex = codexSamples.filter(sample => {
-      const windowStartedAt = Date.parse(
-        sample.codexUsageWindowStartedAt ?? ''
-      );
-      return windowStartedAt >= binStart && windowStartedAt < binEnd;
-    });
+    const includedCodex = codexWindows[index];
     const codexValues = (key: keyof MachineHealthSample) =>
       includedCodex
         .map(sample => sample[key])
@@ -320,11 +319,14 @@ export function buildCodexActivityBins(
     completeHourEnd,
     completeHourEnd
   );
-  return emptyBins.map(bin => {
-    const included = samples.filter(sample => {
-      const windowStartedAt = Date.parse(sample.windowStartedAt);
-      return windowStartedAt >= bin.start && windowStartedAt < bin.end;
-    });
+  const windows = timeBuckets(
+    samples,
+    row => row.windowStartedAt,
+    emptyBins[0].start,
+    RANGE_CONFIG[range]
+  );
+  return emptyBins.map((bin, index) => {
+    const included = windows[index];
     const counted = included.filter(
       sample => sample.accountingState === 'counted'
     );
