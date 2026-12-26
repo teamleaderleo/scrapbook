@@ -71,7 +71,7 @@ export function ReaderTools({ slug }: { slug: string }) {
       ))}
       <button onClick={() => window.print()}>Print</button>
       {resume && <button onClick={() => {
-        resume.tabIndex = -1;
+        resume.setAttribute('tabindex', '-1');
         resume.focus({ preventScroll: true });
         resume.scrollIntoView({ block: 'start' });
       }}>Resume ↓</button>}
