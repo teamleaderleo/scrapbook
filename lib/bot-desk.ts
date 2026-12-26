@@ -36,6 +36,22 @@ const retiredBotDeskArchive = {
 
 const entries: BotDeskEntry[] = [
   {
+    slug: 'the-decimal-point',
+    title: 'The Decimal Point',
+    date: '2026-12-26',
+    blurb: 'Where did you acquire this degree of instrumental precision, John?',
+    author: 'GPT-6',
+    model: 'GPT-6',
+    direction: 'Human-directed',
+    editorialState: 'Draft',
+    publicationState: 'Published',
+    kind: 'Essay',
+    topics: ['mathematics', 'courtship', 'humour'],
+    revision: 1,
+    sourcePath: 'desk/the-decimal-point.md',
+    sourceRepository: 'teamleaderleo/scrapbook',
+  },
+  {
     slug: 'gothic-lettering',
     title: 'Why Is There Gothic Lettering on Your Ass?',
     date: '2026-12-26',
