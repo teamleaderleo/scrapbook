@@ -6,6 +6,17 @@ import { useEffect, useState } from 'react';
 
 const PET_COUNT_STORAGE_KEY = 'scrapbook:scraplet:pets:v1';
 
+// Only production origins opt into direct requests. Never retry a write after
+// an ambiguous response, since the database may have committed the pet.
+function petEndpoint() {
+  const ref = process.env.NEXT_PUBLIC_SCRAPLET_PROJECT_REF;
+  if (ref && /^[a-z0-9]{20}$/.test(ref) &&
+      ['https://teamleaderleo.com', 'https://www.teamleaderleo.com'].includes(window.location.origin)) {
+    return `https://${ref}.supabase.co/functions/v1/scraplet`;
+  }
+  return '/api/scraplet';
+}
+
 const petMessages = [
   'Scraplet rustles happily.',
   'Scraplet found a good paper scrap.',
@@ -61,7 +72,8 @@ export function ScrapbookPet({
     const frame = window.requestAnimationFrame(() => setPets(storedPets));
     const controller = new AbortController();
 
-    void fetch('/api/scraplet', {
+    void fetch(petEndpoint(), {
+      redirect: 'error',
       cache: 'no-store',
       signal: controller.signal,
     })
@@ -96,7 +108,8 @@ export function ScrapbookPet({
     });
 
     setGlobalPets(count => (count === null ? null : count + 1));
-    void fetch('/api/scraplet', {
+    void fetch(petEndpoint(), {
+      redirect: 'error',
       method: 'POST',
       cache: 'no-store',
       headers: { Accept: 'application/json' },

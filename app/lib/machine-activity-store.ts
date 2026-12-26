@@ -1,4 +1,4 @@
-import { client } from './db/db';
+import { client } from '@/app/lib/db/db';
 import {
   activitySnapshotSchema,
   publicActivitySnapshot,
