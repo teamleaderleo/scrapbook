@@ -17,6 +17,10 @@ The build lane restores `.next/cache` across commits with a key scoped to the pn
 
 The quality lane restores `.eslintcache` across commits, keyed by the pnpm lockfile and ESLint configuration. ESLint uses its content-hash cache strategy so unchanged files remain reusable after a fresh Git checkout even though filesystem timestamps changed.
 
+Vitest runs a list of stateless suites together on one worker thread alongside isolated forks. New files default to isolated forks. Keep tests that mock imports, replace globals, mutate environment variables or need a clean module cache in the isolated group. Compare test counts across both projects when editing the list.
+
+On two-core Vercel builders, Next uses both cores for page generation. Other hosts retain their default worker counts. Compare the page count, generation time and peak memory on the next production build. Remove the conditional cpus override in next.config.mjs if memory or build time regresses.
+
 Hosted CI does not install a browser, start Playwright, upload screenshot artifacts, classify UI surfaces, or replay browser checks after merge.
 
 ## Production deployment admission
