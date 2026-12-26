@@ -7,6 +7,11 @@ const withBundleAnalyzer = bundleAnalyzer({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   cacheComponents: true,
+  // All current 'use cache' scopes read files shipped with this build.
+  // A new build changes the cache key. Give live sources an explicit profile.
+  cacheLife: {
+    default: { stale: 300, revalidate: 30 * 86400, expire: 365 * 86400 },
+  },
   async headers() {
     return [
       {

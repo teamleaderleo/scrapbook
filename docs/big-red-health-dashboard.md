@@ -102,12 +102,35 @@ variables are not sent. RSS can include shared pages and must not be summed as
 exclusive physical memory.
 
 `POST /api/machine-health/activity/ingest` reuses the existing ingest secret,
-accepts at most 32 KiB, and rejects reports more than five minutes old or one
+accepts at most 32 KiB per observation, and rejects reports more than five minutes old or one
 minute in the future. `GET /api/machine-health/activity` is uncached and strips
 process rows unless the existing private-access check succeeds. Historical rows
 always contain aggregate data only. The two activity tables have RLS enabled
 with no client roles granted access. JSON object constraints reject malformed
 storage, and upserts cannot replace newer observations with older arrivals.
+
+The reporter starts with a single observation. A successful response with
+`X-Activity-Batch: 2` allows the next two observations to travel together.
+The collector still runs every minute. Only the earlier aggregate is buffered
+in a mode-0600 file under `~/.cache/scrapbook/`, with process rows removed.
+The pair carries the same header, has a 64 KiB total limit and must contain
+two ordered minutes from one host. Only the current observation updates status.
+A pending sample expires after four minutes, so a long sleep or outage can
+leave a gap. Existing single-sample clients work throughout rollout.
+
+Reading the activity API records a timestamp in the existing status JSON,
+at most once per minute per host. No viewer identity is stored. For three
+minutes after a read the server requests single uploads. Opening the dashboard
+during an idle pair can show a sample up to one extra minute old until the
+next upload. Subsequent visible refreshes keep single uploads active.
+The timestamp stays internal and requires no migration.
+
+To enable pairing, deploy the server and replace the existing activity script
+**and** its platform helper (`big-red-health-report` or `mac-health-report.py`)
+together at their installed paths. Keep existing configuration and timers.
+An old helper or a server without the hint uses immediate uploads. To roll
+back pairing alone restore the old activity script and remove
+`~/.cache/scrapbook/activity-pair.json` after the pending upload.
 
 Only the latest process snapshot is stored per host. Reads exclude process data
 after fifteen minutes; each ingest also removes stale process fields and samples

@@ -157,5 +157,53 @@ class ActivityTest(unittest.TestCase):
         self.assertNotIn('path', str(domains))
 
 
+    def sample(self, minute):
+        stamp = REPORT.dt.datetime(2026, 12, 1, tzinfo=REPORT.dt.timezone.utc)
+        return dict(host="big-red", checked_at=(stamp + REPORT.dt.timedelta(minutes=minute)).isoformat(),
+                    processes=[{"name": "PRIVATE"}], process_count=1)
+
+    def test_idle_pairs_keep_every_minute_and_resume_live(self):
+        with tempfile.TemporaryDirectory() as directory:
+            state = Path(directory) / "cache" / "samples"
+            uploads = []
+            def send(payload):
+                uploads.append(payload)
+                return len(uploads) < 31
+
+            for minute in range(61):
+                REPORT.deliver(self.sample(minute), send, state)
+                if state.exists():
+                    self.assertNotIn("PRIVATE", state.read_text())
+                    self.assertEqual(state.stat().st_mode & 0o777, 0o600)
+            self.assertEqual(len(uploads), 31)
+            rows = [row for item in uploads for row in (item if isinstance(item, list) else [item])]
+            self.assertEqual([row["checked_at"] for row in rows],
+                             [self.sample(i)["checked_at"] for i in range(61)])
+            self.assertIsNone(uploads[-1][0]["processes"])
+            self.assertEqual(uploads[-1][1], self.sample(60))
+            for minute in range(61, 65):
+                REPORT.deliver(self.sample(minute), send, state)
+                self.assertEqual(uploads[-1], self.sample(minute))
+            self.assertFalse(state.exists())
+
+    def test_old_server_sleep_failed_send_and_rollback(self):
+        with tempfile.TemporaryDirectory() as directory:
+            state = Path(directory) / "samples"
+            send = unittest.mock.Mock(side_effect=[None, True, True, RuntimeError("offline"),
+                                                   RuntimeError("HTTP 400"), None])
+            REPORT.deliver(self.sample(0), send, state)
+            self.assertFalse(state.exists())
+            REPORT.deliver(self.sample(1), send, state)
+            REPORT.deliver(self.sample(10), send, state)
+            send.assert_called_with(self.sample(10))
+            REPORT.deliver(self.sample(11), send, state)
+            with self.assertRaises(RuntimeError):
+                REPORT.deliver(self.sample(12), send, state)
+            self.assertTrue(state.exists())
+            REPORT.deliver(self.sample(13), send, state)
+            send.assert_called_with(self.sample(13))
+            self.assertFalse(state.exists())
+
+
 if __name__ == '__main__':
     unittest.main()
