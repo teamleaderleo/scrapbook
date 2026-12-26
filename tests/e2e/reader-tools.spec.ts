@@ -5,7 +5,7 @@ const essay = '/desk/godlier-than-god';
 test('reading preferences persist and resume stays specific to an essay', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Leo Li’s Scrapbook');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Latest changes');
   await expect(page.locator('[data-home-now-kind="Writing"]')).toBeInViewport();
   await page.goto(essay);
   const body = page.locator('[data-essay-body]');
