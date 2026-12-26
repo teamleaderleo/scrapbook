@@ -14,7 +14,8 @@ export async function POST(request: NextRequest) {
     '';
   if (!expected || !timingSafeTokenEqual(supplied, expected))
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
-  const body = await readBoundedText(request, 32 * 1024);
+  const pair = request.headers.get('x-activity-batch') === '2';
+  const body = await readBoundedText(request, (pair ? 64 : 32) * 1024);
   if (!body.ok)
     return NextResponse.json({ error: body.error }, { status: 413 });
   let value: unknown;
@@ -23,7 +24,18 @@ export async function POST(request: NextRequest) {
   } catch {
     return NextResponse.json({ error: 'invalid JSON' }, { status: 400 });
   }
-  const parsed = activitySnapshotSchema.safeParse(value);
+  if (
+    pair &&
+    (!Array.isArray(value) ||
+      value.length !== 2 ||
+      value.some(row => Buffer.byteLength(JSON.stringify(row)) > 32 * 1024))
+  )
+    return NextResponse.json(
+      { error: 'invalid activity pair' },
+      { status: 400 }
+    );
+  const [prior, current] = pair ? (value as unknown[]) : [undefined, value];
+  const parsed = activitySnapshotSchema.safeParse(current);
   if (!parsed.success)
     return NextResponse.json(
       { error: 'invalid activity snapshot' },
@@ -35,13 +47,37 @@ export async function POST(request: NextRequest) {
       { error: 'snapshot is outside the accepted window' },
       { status: 400 }
     );
+  const previous = pair ? activitySnapshotSchema.safeParse(prior) : undefined;
+  if (previous) {
+    const time = previous.success ? Date.parse(previous.data.checked_at) : NaN;
+    if (
+      !previous.success ||
+      previous.data.host !== parsed.data.host ||
+      previous.data.processes !== null ||
+      Date.now() - time > 300000 ||
+      Math.floor(time / 60000) >=
+        Math.floor(Date.parse(parsed.data.checked_at) / 60000)
+    )
+      return NextResponse.json(
+        { error: 'invalid prior observation' },
+        { status: 400 }
+      );
+  }
   try {
-    await saveMachineActivity(parsed.data);
-    return NextResponse.json({
-      ok: true,
-      host: parsed.data.host,
-      checked_at: parsed.data.checked_at,
-    });
+    const idle = await saveMachineActivity(parsed.data, previous?.data);
+    return NextResponse.json(
+      {
+        ok: true,
+        host: parsed.data.host,
+        checked_at: parsed.data.checked_at,
+      },
+      {
+        headers: {
+          'X-Activity-Batch': idle ? '2' : '1',
+          'Cache-Control': 'no-store',
+        },
+      }
+    );
   } catch {
     return NextResponse.json(
       { error: 'Activity snapshot could not be stored' },

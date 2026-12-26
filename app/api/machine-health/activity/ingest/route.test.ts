@@ -47,3 +47,42 @@ it('rejects oversized bodies before parsing private process data', async () => {
   );
   expect(save).not.toHaveBeenCalled();
 });
+
+it('accepts ordered same-host pairs and signals idle only when the store confirms it', async () => {
+  const current = { ...activitySnapshot, checked_at: new Date().toISOString() };
+  const prior = {
+    ...current,
+    checked_at: new Date(Date.now() - 60000).toISOString(),
+    processes: null,
+  };
+  const send = (data: unknown) => {
+    const req = request(data);
+    req.headers.set('x-activity-batch', '2');
+    return POST(req);
+  };
+  save.mockResolvedValueOnce(true);
+  expect((await send([prior, current])).headers.get('x-activity-batch')).toBe(
+    '2'
+  );
+  expect(save).toHaveBeenCalledWith(
+    expect.objectContaining(current),
+    expect.objectContaining(prior)
+  );
+  expect((await POST(request(current))).headers.get('x-activity-batch')).toBe(
+    '1'
+  );
+  for (const invalid of [
+    [prior],
+    [prior, current, current],
+    [prior, prior],
+    [{ ...prior, host: 'macbook-air' }, current],
+    [{ ...prior, processes: current.processes }, current],
+    [
+      { ...prior, checked_at: new Date(Date.now() - 360000).toISOString() },
+      current,
+    ],
+    [{ ...prior, padding: 'x'.repeat(34000) }, current],
+  ])
+    expect((await send(invalid)).status).toBe(400);
+  expect(save).toHaveBeenCalledTimes(2);
+});

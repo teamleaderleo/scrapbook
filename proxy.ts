@@ -18,6 +18,11 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    { source: '/', has: [{ type: 'query', key: 'code' }] },
+    '/auth/:path*',
+    '/space/:path*',
+    '/machine-health/:path*',
+    '/api/machine-health/activity',
+    '/api/machine-health/agent-usage/summary',
   ],
 };

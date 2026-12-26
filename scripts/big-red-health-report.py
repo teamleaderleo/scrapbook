@@ -2978,7 +2978,7 @@ def build_report() -> dict[str, Any]:
     }
 
 
-def post_report(report: dict[str, Any], endpoint: str, token: str) -> None:
+def post_report(report: dict[str, Any] | list[dict[str, Any]], endpoint: str, token: str) -> bool:
     parsed_endpoint = urllib.parse.urlsplit(endpoint)
     local_http = parsed_endpoint.scheme == "http" and parsed_endpoint.hostname in {
         "127.0.0.1",
@@ -2994,6 +2994,7 @@ def post_report(report: dict[str, Any], endpoint: str, token: str) -> None:
         headers={
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
+            **({"X-Activity-Batch": "2"} if isinstance(report, list) else {}),
             "User-Agent": "big-red-health-report/1",
         },
         method="POST",
@@ -3005,6 +3006,7 @@ def post_report(report: dict[str, Any], endpoint: str, token: str) -> None:
                 raise RuntimeError(
                     f"Health endpoint returned HTTP {response.status}"
                 )
+            return response.headers.get("X-Activity-Batch") == "2"
     except urllib.error.HTTPError as exc:
         exc.close()
         if 300 <= exc.code < 400:

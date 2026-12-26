@@ -330,7 +330,7 @@ def load_credentials(config_file: Path) -> tuple[str, str]:
     return validate_ingest_url(url.strip()), secret.strip()
 
 
-def send(payload: dict[str, Any], url: str, secret: str) -> None:
+def send(payload: dict[str, Any] | list[dict[str, Any]], url: str, secret: str) -> bool:
     request = urllib.request.Request(
         validate_ingest_url(url),
         data=json.dumps(payload, separators=(",", ":")).encode(),
@@ -338,6 +338,7 @@ def send(payload: dict[str, Any], url: str, secret: str) -> None:
         headers={
             "Authorization": f"Bearer {secret}",
             "Content-Type": "application/json",
+            **({"X-Activity-Batch": "2"} if isinstance(payload, list) else {}),
             "User-Agent": "scrapbook-mac-health-reporter/1",
         },
     )
@@ -345,6 +346,7 @@ def send(payload: dict[str, Any], url: str, secret: str) -> None:
         with urllib.request.build_opener(RejectRedirects()).open(request, timeout=15) as response:
             if not 200 <= response.status < 300:
                 raise RuntimeError(f"ingest returned HTTP {response.status}")
+            return response.headers.get("X-Activity-Batch") == "2"
     except urllib.error.HTTPError as error:
         raise RuntimeError(f"ingest returned HTTP {error.code}") from error
     except urllib.error.URLError as error:

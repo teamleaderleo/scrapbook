@@ -14,6 +14,7 @@ import re
 import resource
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -516,6 +517,54 @@ def activity_url(value: str) -> str:
     return urlunsplit((parsed.scheme, parsed.netloc, "/api/machine-health/activity/ingest", "", ""))
 
 
+def deliver(report, send, state: Path):
+    """Accept one short-lived pairing hint. No credentials or process rows on disk."""
+    now = dt.datetime.fromisoformat(report["checked_at"]).timestamp()
+    try:
+        cached = json.loads(state.read_bytes()) if state.stat().st_size <= 65536 else {}
+        age = now - cached["at"]
+        prior = cached.get("sample")
+        if not 0 < age < 240 or cached["host"] != report["host"]:
+            cached, prior = {}, None
+    except (OSError, KeyError, ValueError, TypeError, AttributeError):
+        cached, prior = {}, None
+
+    def remember(value):
+        state.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=state.parent, delete=False) as tmp:
+            try:
+                tmp.write(json.dumps(value, separators=(",", ":")).encode())
+                tmp.close()
+                os.replace(tmp.name, state)
+            finally:
+                Path(tmp.name).unlink(missing_ok=True)
+
+    marker = {"host": report["host"], "at": now}
+    if cached.get("pair") and age < 90:
+        try:
+            remember({**marker, "sample": {**report, "processes": None}})
+            return
+        except OSError:
+            pass  # Read-only home: fall back to immediate delivery.
+
+    pair = (isinstance(prior, dict) and prior.get("processes") is None
+            and int(cached["at"] // 60) < int(now // 60))
+    try:
+        idle = send([prior, report] if pair else report)
+    except RuntimeError as exc:
+        # A server rollback can leave one pending pair. Preserve the live sample.
+        if not pair or not any(code in str(exc) for code in ("HTTP 400", "HTTP 413")):
+            raise
+        idle = send(report)
+    try:
+        if idle:
+            remember({**marker, "pair": True})
+        else:
+            state.unlink(missing_ok=True)
+    except OSError:
+        pass
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config-file", type=Path)
@@ -530,14 +579,17 @@ def main():
     if args.print_only:
         print(json.dumps(report))
         return
+    state = Path.home() / ".cache" / "scrapbook" / "activity-pair.json"
     module = helper()
     if sys.platform == "darwin":
         if args.config_file is None:
             raise ValueError("Existing resource reporter configuration is required")
         url, secret = module.load_credentials(args.config_file)
-        module.send(report, activity_url(url), secret)
+        deliver(report, lambda payload: module.send(payload, activity_url(url), secret), state)
     else:
-        module.post_report(report, activity_url(os.environ.get("MACHINE_HEALTH_INGEST_URL", "")), os.environ.get("MACHINE_HEALTH_INGEST_SECRET", ""))
+        url = activity_url(os.environ.get("MACHINE_HEALTH_INGEST_URL", ""))
+        token = os.environ.get("MACHINE_HEALTH_INGEST_SECRET", "")
+        deliver(report, lambda payload: module.post_report(payload, url, token), state)
 
 
 if __name__ == "__main__":

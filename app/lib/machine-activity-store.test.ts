@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest';
-const db = vi.hoisted(() => ({ query: vi.fn(), begin: vi.fn() }));
+const db = vi.hoisted(() => ({ query: vi.fn() }));
 vi.mock('./db/db', () => ({
-  client: Object.assign(db.query, { begin: db.begin }),
+  client: Object.assign(db.query, { json: (v: unknown) => v }),
 }));
 import { activitySnapshot } from '@/tests/fixtures/machine-activity';
 import {
@@ -10,7 +10,6 @@ import {
 } from './machine-activity-store';
 beforeEach(() => {
   db.query.mockReset();
-  db.begin.mockReset();
 });
 it('never returns process identity in public responses or historical rows', async () => {
   db.query.mockResolvedValue([
@@ -36,30 +35,26 @@ it('expires private detail on read even if both collectors have stopped', async 
   );
 });
 it('guards both upserts against stale arrivals and stores only aggregates in history', async () => {
-  const queries: { sql: string; values: unknown[] }[] = [];
-  db.begin.mockImplementation(async fn =>
-    fn(
-      Object.assign(
-        async (strings: TemplateStringsArray, ...values: unknown[]) => {
-          queries.push({ sql: strings.join('?'), values });
-          return [];
-        },
-        { json: (value: unknown) => value }
-      )
-    )
-  );
-  await saveMachineActivity(activitySnapshot);
-  const status = queries.find(query =>
-    query.sql.includes('INSERT INTO machine_activity_status')
-  )!;
-  const samples = queries.find(query =>
-    query.sql.includes('INSERT INTO machine_activity_samples')
-  )!;
-  expect(status.sql).toContain(
+  db.query.mockResolvedValue([{ idle: true }]);
+  const earlier = {
+    ...activitySnapshot,
+    checked_at: '2026-09-05T02:59:00Z',
+    processes: null,
+  };
+  expect(await saveMachineActivity(activitySnapshot, earlier)).toBe(true);
+  expect(db.query).toHaveBeenCalledTimes(1);
+  const [strings, ...bindings] = db.query.mock.calls[0];
+  const sql = strings.join('?');
+  expect(sql).toContain(
     'WHERE machine_activity_status.checked_at <= EXCLUDED.checked_at'
   );
-  expect(samples.sql).toContain(
+  expect(sql).toContain(
     'WHERE machine_activity_samples.checked_at <= EXCLUDED.checked_at'
   );
-  expect(JSON.stringify(samples.values)).not.toContain('PRIVATE-PROCESS');
+  expect(sql).toContain("interval '15 minutes'");
+  expect(sql).toContain("interval '2 hours'");
+  const samples = bindings.find(Array.isArray);
+  expect(samples).toHaveLength(2);
+  expect(JSON.stringify(samples)).not.toContain('PRIVATE-PROCESS');
+  expect(JSON.stringify(bindings)).toContain('PRIVATE-PROCESS');
 });
