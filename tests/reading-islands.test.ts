@@ -33,8 +33,8 @@ it('puts the streamed shelf back in document order even with scripting disabled'
     <button data-scrapbook-pet>Pet</button>
     <div hidden id="S:3"><section data-home-now-shelf>Latest</section></div>
   `),
-    'home',
-    '/home.js'
+    'tools',
+    '/tools.js'
   );
   expect(result).toMatch(
     /data-island="operator".*data-island="recent".*Latest.*data-island="pet"/s

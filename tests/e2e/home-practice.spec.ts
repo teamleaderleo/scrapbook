@@ -8,7 +8,7 @@ for (const width of [320, 390, 1280]) {
     await page.setViewportSize({ width, height: 844 });
     const requests: string[] = [];
     page.on('request', request => requests.push(request.url()));
-    await page.goto('/');
+    await page.goto('/tools');
     await expect(page.locator('[data-site-nav-ready="true"]')).toBeVisible();
     await expect(page.locator('[data-home-repository]')).toHaveCount(6);
     await expect(page.locator('[data-activity-scoreboard]')).toHaveCount(0);

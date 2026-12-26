@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { botDeskEntries } from '../../lib/bot-desk';
 import { operatorPhrases } from '../../lib/operator-phrases';
 
 test.skip(
@@ -15,6 +16,13 @@ test('reading documents work before scripts load', async ({
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
   try {
     await page.goto('/');
+    const links = page.locator('main a');
+    const expected = botDeskEntries
+      .filter(entry => entry.publicationState === 'Published')
+      .map(entry => `/desk/${entry.slug}`);
+    expect(await links.evaluateAll(items => items.map(item => item.getAttribute('href')))).toEqual(expected);
+    await expect(page.locator('main button')).toHaveCount(0);
+    await page.goto('/tools');
     await expect(page.locator('[data-home-now-shelf]')).toBeVisible();
     await page.goto(essay);
     await expect(page.locator('article p').first()).toBeVisible();
@@ -34,7 +42,7 @@ test('direct visits start with islands and load dialogs on intent', async ({
     route.fulfill({ json: { pets: 12 } })
   );
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' });
-  for (const path of [essay, '/']) {
+  for (const path of [essay, '/', '/tools']) {
     await page.goto(path);
     await expect(page.locator('[data-site-nav-ready]')).toBeVisible();
     await expect(
@@ -63,6 +71,8 @@ test('direct visits start with islands and load dialogs on intent', async ({
   const atlas = page.locator('[data-site-atlas-trigger]');
   await atlas.click();
   await expect(page.locator('[data-site-atlas]')).toBeVisible();
+  await expect(page.locator('[data-site-atlas-link="operator"]')).toHaveAttribute('href', '/operator');
+  await expect(page.locator('[data-site-atlas-link="tool-shelf"]')).toHaveAttribute('href', '/tools');
   await page.keyboard.press('Escape');
   await expect(atlas).toBeFocused();
   await page.keyboard.press('Control+k');

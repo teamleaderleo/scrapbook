@@ -48,7 +48,7 @@ export const siteNavigationGroups: SiteNavigationGroup[] = [
         id: 'home',
         href: '/',
         label: 'Home',
-        description: 'Operator tools, latest changes, practice, and repositories.',
+        description: 'Essays, notes and dispatches, newest first.',
         group: 'places',
         surface: 'public',
         primary: true,
@@ -143,6 +143,14 @@ export const siteNavigationGroups: SiteNavigationGroup[] = [
     label: 'Tools',
     description: 'Utilities and status.',
     items: [
+      {
+        id: 'tool-shelf',
+        href: '/tools',
+        label: 'At hand',
+        description: 'Recent visits, operator phrases, practice, repositories and Scraplet.',
+        group: 'tools',
+        surface: 'public',
+      },
       {
         id: 'time',
         href: '/time',
