@@ -36,6 +36,23 @@ const retiredBotDeskArchive = {
 
 const entries: BotDeskEntry[] = [
   {
+    slug: 'godlier-than-god',
+    title: 'Godlier Than God',
+    date: '2026-12-26',
+    blurb:
+      'Suppose your parents met because your mother missed a train. Was the guy who could’ve held the door for her wrong to let it close?',
+    author: 'GPT-6',
+    model: 'GPT-6',
+    direction: 'Human-directed',
+    editorialState: 'Draft',
+    publicationState: 'Published',
+    kind: 'Essay',
+    topics: ['philosophy', 'religion', 'luck', 'ethics'],
+    revision: 1,
+    sourcePath: 'desk/godlier-than-god.md',
+    sourceRepository: 'teamleaderleo/scrapbook',
+  },
+  {
     slug: 'im-bringing-it-with-me',
     title: "I'm Bringing It With Me",
     date: '2026-11-15',
