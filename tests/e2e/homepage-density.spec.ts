@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
 
 test('tracks personal plus worldwide Scraplet pets', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
-  const response = await page.goto('/');
+  const response = await page.goto('/tools');
   expect(response?.ok()).toBe(true);
 
   const pet = page.locator('[data-scrapbook-pet]');

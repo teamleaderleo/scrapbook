@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
 import { operatorPhrases } from '../../lib/operator-phrases';
 
-test('homepage keeps copy tools between current work and shortcuts', async ({
+test('tools page keeps copy tools between current work and shortcuts', async ({
   context,
   page,
 }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/tools');
 
   const console = page.locator('[data-operator-console]');
   await expect(

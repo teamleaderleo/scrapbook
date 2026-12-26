@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('shows a bounded repository-backed now shelf with canonical destinations', async ({
   page,
 }) => {
-  const response = await page.goto('/');
+  const response = await page.goto('/tools');
   expect(response?.ok()).toBe(true);
 
   const shelf = page.locator('[data-home-now-shelf]');

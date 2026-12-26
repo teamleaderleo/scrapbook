@@ -4,9 +4,7 @@ async function waitForHydratedHomepage(page: Page) {
   await expect(page.locator('[data-site-nav-ready="true"]')).toBeVisible({
     timeout: 15_000,
   });
-  const tools = page.locator('[data-home-tools]');
-  await expect(tools).toBeVisible();
-  return tools;
+  await expect(page.locator('[data-writing-index]')).toBeVisible();
 }
 
 test('Time Machine uses the intended monospaced controls', async ({ page }) => {

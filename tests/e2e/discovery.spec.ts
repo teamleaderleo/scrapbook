@@ -64,6 +64,8 @@ test('shared search supports keyboard focus, collections, recent items, and clea
     'The Guest Gets the Territory'
   );
   await page.getByRole('link', { name: 'teamleaderleo', exact: true }).click();
+  await page.locator('[data-site-atlas-trigger]').click();
+  await page.locator('[data-site-atlas-link="tool-shelf"]').click();
   const recent = page.getByRole('region', { name: 'Recently opened' });
   await expect(
     recent.getByRole('link', { name: /The Guest Gets the Territory/ })

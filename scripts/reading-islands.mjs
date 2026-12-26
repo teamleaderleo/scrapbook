@@ -25,6 +25,7 @@ function wrap(node, name) {
 // not establish that the page can be served without its Next client tree.
 const templates = new Map([
   ['/', 'home'],
+  ['/tools', 'tools'],
   ['/desk/[slug]', 'essay'],
   ['/knowledge/[...slug]', 'essay'],
   ['/space/records/[slug]', 'essay'],
@@ -82,8 +83,8 @@ export function readingDocument(
       n.childNodes[0].value.includes('prefers-color-scheme') &&
       !n.childNodes[0].value.includes('__next_f')
   );
-  const home = page === 'home';
-  if (home) {
+  if (page === 'home') marked('data-writing-index');
+  if (page === 'tools') {
     const shelf = marked('data-home-now-shelf');
     const container = shelf.parentNode;
     // Resolve the single streamed shelf at its original Suspense slot.
@@ -231,14 +232,14 @@ export async function buildReadingPages(root) {
       `${page} initial JS: ${bytes} decoded, ${compressed} gzip bytes`
     );
     if (
-      compressed > (page === 'home' || page === 'time' ? 100000 : 50000) ||
+      compressed > (page === 'tools' || page === 'time' ? 100000 : 50000) ||
       bytes > 300000
     ) {
       throw new Error(`Reading budget exceeded for ${page}`);
     }
     entries[page] = { src: asset(file), imports: files.slice(1).map(asset) };
   }
-  if (!entries.home || !entries.essay)
+  if (!entries.home || !entries.tools || !entries.essay)
     throw new Error('Missing reading bundles');
   let count = 0;
   for (const [route, meta] of Object.entries(routes)) {
