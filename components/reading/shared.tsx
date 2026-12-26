@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import { inject, pageview } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
@@ -18,6 +19,17 @@ export function island(name: string) {
   return element;
 }
 
+// Preact hydrates events but preserves server attributes. Publish readiness
+// after the search and navigation listeners have mounted.
+function ReadingReady() {
+  useEffect(() => {
+    island('nav')
+      .querySelector('nav')
+      ?.setAttribute('data-site-nav-ready', 'true');
+  }, []);
+  return null;
+}
+
 export function startReading(route: '/' | '/desk/[slug]') {
   hydrateRoot(
     island('nav'),
@@ -31,13 +43,9 @@ export function startReading(route: '/' | '/desk/[slug]') {
       <SiteSearch />
       <NavigationFeedback />
       <ServiceWorkerCleanup />
+      <ReadingReady />
     </ThemeProvider>
   );
-  // Preact attaches events during hydration but preserves server attributes.
-  // useSyncExternalStore already sees the client snapshot on the first render.
-  island('nav')
-    .querySelector('nav')
-    ?.setAttribute('data-site-nav-ready', 'true');
   window.addEventListener('pageshow', event => {
     if (event.persisted) cancelNavigationFeedback();
   });

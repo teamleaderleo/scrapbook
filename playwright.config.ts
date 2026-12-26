@@ -1,5 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const production = process.env.PLAYWRIGHT_PRODUCTION === '1';
 const isAutomatedRun = Boolean(process.env.CI || process.env.LOCAL_CI);
 
 export default defineConfig({
@@ -20,9 +21,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm dev',
+    command: production ? 'pnpm start' : 'pnpm dev',
     url: 'http://127.0.0.1:3000',
-    reuseExistingServer: !isAutomatedRun,
+    reuseExistingServer: !production && !isAutomatedRun,
     timeout: 120_000,
   },
 });
