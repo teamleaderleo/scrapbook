@@ -10,6 +10,7 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
+    pool: 'threads',
     include: ['**/*.test.ts'],
     exclude: ['tests/e2e/**', 'node_modules/**', '.next/**'],
   },
