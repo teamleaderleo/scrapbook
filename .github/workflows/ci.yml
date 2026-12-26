@@ -39,10 +39,8 @@ jobs:
           key: ${{ runner.os }}-eslint-${{ hashFiles('pnpm-lock.yaml', 'eslint.config.mjs') }}-${{ github.sha }}
           restore-keys: |
             ${{ runner.os }}-eslint-${{ hashFiles('pnpm-lock.yaml', 'eslint.config.mjs') }}-
-      - name: Lint, collector tests and unit tests
+      - name: Lint and collector tests
         run: |
-          pnpm lint &
-          lint=$!
           (
             python3 scripts/big-red-health-report.test.py
             python3 scripts/machine-activity-report.test.py
@@ -54,10 +52,11 @@ jobs:
           ) &
           collectors=$!
           status=0
-          pnpm test || status=1
-          wait "$lint" || status=1
+          pnpm lint || status=1
           wait "$collectors" || status=1
           exit "$status"
+      - name: Unit tests
+        run: pnpm test
 
   build:
     runs-on: ubuntu-latest

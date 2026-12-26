@@ -21,6 +21,7 @@ import path from 'node:path';
 // Dev, runtime regeneration and cache misses use the same ReactMarkdown
 // renderer directly. Never trace build cache files into deployed functions.
 async function deskMarkup(content: string) {
+  'use cache';
   const directory = process.env.SCRAPBOOK_BUILD_MARKUP;
   if (!directory) return;
   const key = createHash('sha256').update(content).digest('hex');
