@@ -6,7 +6,7 @@ Scrapbook keeps hosted CI boring and short: lint plus unit tests in one job, and
 
 For ordinary code changes, GitHub Actions runs two independent lanes:
 
-- **quality** — ESLint and the full Vitest suite;
+- **quality** — ESLint, Python collector tests and the full Vitest suite run concurrently. The job waits for all three and propagates each failure;
 - **build** — the production Next.js build, including Next.js' TypeScript validation.
 
 Pure Markdown changes skip the workflow. Pushes to `main` use the same lanes as pull requests.
@@ -14,6 +14,8 @@ Pure Markdown changes skip the workflow. Pushes to `main` use the same lanes as 
 Do not add a separate hosted `pnpm typecheck` step beside `next build`. Next.js already runs TypeScript during the production build, so serializing another full TypeScript pass adds wall-clock time without adding a second independent gate. `pnpm typecheck` remains available when a focused type-only check is useful during authoring.
 
 The build lane restores `.next/cache` across commits with a key scoped to the pnpm lockfile. Next.js 16.3's `turbopackFileSystemCacheForBuild` then reuses production Turbopack compilation state. A lockfile change intentionally starts a fresh cache lineage; ordinary source edits reuse the latest compatible cache. The flag is experimental, so if a cached build ever produces stale or otherwise suspect output, remove the flag and the `.next/cache` Actions step first and rebuild cold.
+
+The production build wrapper caches public Workbench article markup under `.next/cache/desk`. Each entry depends on the exact article body, renderer script, Node version and lockfile. Clear that directory to force a cold render. Runtime regeneration and development use ReactMarkdown directly. GitHub and Vercel keep independent caches because the GitHub build uses test Supabase settings.
 
 The quality lane restores `.eslintcache` across commits, keyed by the pnpm lockfile and ESLint configuration. ESLint uses its content-hash cache strategy so unchanged files remain reusable after a fresh Git checkout even though filesystem timestamps changed.
 

@@ -1,6 +1,4 @@
-'use client';
-
-import { motion, useReducedMotion } from 'framer-motion';
+import './paper-creature.css';
 import { cn } from '@/lib/utils';
 
 export type PaperCreaturePose =
@@ -34,34 +32,14 @@ export function PaperCreature({
   label = 'Scraplet, a small paper dinosaur',
   animateKey,
 }: PaperCreatureProps) {
-  const reduceMotion = useReducedMotion();
-  const busy = pose === 'sniffing' || pose === 'carrying';
   const sleeping = pose === 'napping';
 
   return (
-    <motion.span
+    <span
       key={animateKey}
       role="img"
       aria-label={label}
-      initial={false}
-      animate={
-        reduceMotion
-          ? undefined
-          : pose === 'celebrating'
-            ? { y: [0, -5, 0], rotate: [0, -2, 2, 0] }
-            : sleeping
-              ? { y: [0, 1, 0] }
-              : { y: [0, -1.5, 0] }
-      }
-      transition={
-        pose === 'celebrating'
-          ? { duration: 0.42, ease: [0.2, 0.75, 0.2, 1] }
-          : {
-              duration: sleeping ? 3.6 : 2.8,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }
-      }
+      data-pose={pose}
       className={cn(
         'relative inline-block shrink-0',
         sizeClasses[size],
@@ -74,30 +52,12 @@ export function PaperCreature({
         className="h-full w-full overflow-visible"
         aria-hidden="true"
       >
-        <motion.path
+        <path
           d="M24 23 4 26l17 8 7-4Z"
           className="fill-[#b7adbf] stroke-[#4d4852] dark:fill-[#696270] dark:stroke-[#ded8e3]"
           strokeWidth="2"
           strokeLinejoin="round"
           data-paper-creature-tail
-          animate={
-            reduceMotion
-              ? undefined
-              : busy
-                ? { rotate: [0, -8, 6, 0] }
-                : sleeping
-                  ? { rotate: [0, 1, 0] }
-                  : { rotate: [0, -2, 0] }
-          }
-          transition={
-            busy
-              ? { duration: 0.7, repeat: Infinity, ease: 'easeInOut' }
-              : {
-                  duration: sleeping ? 3.8 : 2.8,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }
-          }
           style={{ transformOrigin: '24px 30px' }}
         />
         <path
@@ -288,6 +248,6 @@ export function PaperCreature({
           </g>
         ) : null}
       </svg>
-    </motion.span>
+    </span>
   );
 }

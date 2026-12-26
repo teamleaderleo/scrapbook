@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useAnimate } from 'framer-motion';
+import type { CSSProperties } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import styles from './activity-scoreboard.module.css';
 
@@ -32,7 +32,7 @@ function countdownToUtcMidnight() {
   const minutes = Math.floor((seconds % 3600) / 60);
   const remainder = seconds % 60;
   return [hours, minutes, remainder]
-    .map(part => String(part).padStart(2, '0'))
+    .map((part) => String(part).padStart(2, '0'))
     .join(':');
 }
 
@@ -134,31 +134,18 @@ function PaperDigit({
   const turnDirection = turn?.direction ?? 1;
 
   return (
-    <motion.span
+    <span
       className={styles.digit}
       data-paper-digit
       data-paper-digit-step={turn?.step}
       data-paper-digit-remaining={turn?.remaining.length}
-      initial={
-        reduceMotion
-          ? false
-          : {
-              y: 13,
-              rotateZ: restingTilt * 2.4,
-              scale: 0.965,
-            }
-      }
-      animate={{ y: 0, rotateZ: restingTilt, scale: 1 }}
-      transition={
-        reduceMotion
-          ? { duration: 0 }
-          : {
-              type: 'spring',
-              stiffness: 280,
-              damping: 22,
-              mass: 0.72,
-              delay: 0.08 + index * 0.055,
-            }
+      style={
+        {
+          '--tilt': restingTilt + 'deg',
+          '--entrance': 0.08 + index * 0.055 + 's',
+          '--turn-delay': delay + 's',
+          '--direction': turnDirection,
+        } as CSSProperties
       }
     >
       <span className={styles.binding} data-paper-counter-binding />
@@ -166,49 +153,20 @@ function PaperDigit({
 
       {turn ? (
         <>
-          <motion.span
+          <span
             key={`depart-${turn.id}`}
             aria-hidden="true"
             className={`${styles.sheet} ${styles.departing}`}
-            initial={{ rotateX: 0, y: 0, opacity: 1 }}
-            animate={{
-              rotateX: [0, turnDirection * -28, turnDirection * -102],
-              y: [0, turnDirection * -1.5, turnDirection * -8],
-              opacity: [1, 1, 0],
-            }}
-            transition={{
-              duration: 0.15,
-              delay,
-              times: [0, 0.45, 1],
-              ease: [0.55, 0.06, 0.68, 0.19],
-            }}
           >
             <span className={styles.number}>{turn.from}</span>
-          </motion.span>
+          </span>
 
-          <motion.span
+          <span
             key={`arrive-${turn.id}`}
             aria-hidden="true"
             className={`${styles.sheet} ${styles.arriving}`}
-            initial={{
-              rotateX: turnDirection * 88,
-              y: `${turnDirection * 13}%`,
-              opacity: 0.25,
-              scale: 0.975,
-            }}
-            animate={{
-              rotateX: [turnDirection * 88, turnDirection * -7, 0],
-              y: [`${turnDirection * 13}%`, `${turnDirection * -1.5}%`, '0%'],
-              opacity: [0.25, 1, 1],
-              scale: [0.975, 1.008, 1],
-            }}
-            transition={{
-              duration: 0.2,
-              delay: delay + 0.07,
-              times: [0, 0.72, 1],
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            onAnimationComplete={() => {
+            onAnimationEnd={(event) => {
+              if (event.target !== event.currentTarget) return;
               setDisplayed(turn.to);
               if (digit !== turn.target || turn.remaining.length === 0) {
                 setTurn(null);
@@ -227,26 +185,11 @@ function PaperDigit({
               });
             }}
           >
-            <motion.span
-              className={styles.number}
-              initial={{ opacity: 0.45, scale: 1.045 }}
-              animate={{
-                opacity: 1,
-                scale: [1.045, 0.985, 1],
-              }}
-              transition={{
-                duration: 0.15,
-                delay: delay + 0.09,
-                times: [0, 0.7, 1],
-                ease: [0.16, 1, 0.3, 1],
-              }}
-            >
-              {turn.to}
-            </motion.span>
-          </motion.span>
+            <span className={styles.number}>{turn.to}</span>
+          </span>
         </>
       ) : null}
-    </motion.span>
+    </span>
   );
 }
 
@@ -261,7 +204,7 @@ function ScoreDigits({
 }) {
   const digits = useMemo(() => scoreDigits(value), [value]);
   const previousValue = useRef(value);
-  const [scope, animate] = useAnimate();
+  const scope = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const previous = previousValue.current;
@@ -276,34 +219,50 @@ function ScoreDigits({
     previousValue.current = value;
     if (reduceMotion || !scope.current) return;
 
+    const rack = scope.current;
+    if (!rack.animate) return;
+    const easing = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
     const controls = [
-      animate(
-        scope.current,
+      rack.animate(
         {
-          y: [0, rackDirection * travel, rackDirection * -0.2, 0],
-          rotateZ: [
-            0,
-            rackDirection * changedColumns * 0.035,
-            rackDirection * -0.04,
-            0,
+          translate: [
+            '0 0',
+            `0 ${rackDirection * travel}px`,
+            `0 ${rackDirection * -0.2}px`,
+            '0 0',
           ],
+          rotate: [
+            '0deg',
+            `${rackDirection * changedColumns * 0.035}deg`,
+            `${rackDirection * -0.04}deg`,
+            '0deg',
+          ],
+          offset: [0, 0.3, 0.7, 1],
         },
-        { duration: 0.38, times: [0, 0.3, 0.7, 1], ease: [0.2, 0.8, 0.2, 1] }
+        { duration: 380, easing }
       ),
-      animate(
-        '[data-paper-counter-binding]',
-        { scaleX: [1, 1.055, 0.985, 1] },
-        { duration: 0.36, ease: [0.2, 0.8, 0.2, 1] }
+      ...Array.from(
+        rack.querySelectorAll('[data-paper-counter-binding]'),
+        (el) =>
+          el.animate(
+            { scale: ['1 1', '1.055 1', '0.985 1', '1 1'] },
+            { duration: 360, easing }
+          )
       ),
-      animate(
-        '[data-paper-counter-shadow]',
-        { scaleX: [1, 1.025, 0.99, 1], y: [0, 1, -0.5, 0] },
-        { duration: 0.38, ease: [0.2, 0.8, 0.2, 1] }
+      ...Array.from(
+        rack.querySelectorAll('[data-paper-counter-shadow]'),
+        (el) =>
+          el.animate(
+            {
+              scale: ['1 1', '1.025 1', '0.99 1', '1 1'],
+              translate: ['0 0', '0 1px', '0 -0.5px', '0 0'],
+            },
+            { duration: 380, easing }
+          )
       ),
     ];
-
-    return () => controls.forEach(control => control.stop());
-  }, [animate, digits, reduceMotion, scope, value]);
+    return () => controls.forEach((control) => control.cancel());
+  }, [digits, reduceMotion, value]);
 
   return (
     <div
