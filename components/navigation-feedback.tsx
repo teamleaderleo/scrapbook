@@ -358,13 +358,11 @@ export function NavigationFeedback() {
 
   useEffect(() => {
     // Public navigation links opt out of viewport prefetch. Share one warmup
-    // across hover, focus, touch and activation until Next invalidates it.
+    // across hover, focus, touch and activation.
     const prefetch = (href: string) => {
       if (prefetched.current.has(href)) return;
       prefetched.current.add(href);
-      router.prefetch(href, {
-        onInvalidate: () => { prefetched.current.delete(href); },
-      });
+      router.prefetch(href);
     };
 
     const prefetchFromEvent = (event: Event) => {
