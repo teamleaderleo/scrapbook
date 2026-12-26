@@ -12,6 +12,7 @@ it.each([
   '/feed.xml',
   '/api/bot-desk?slug=foo',
   '/robots.txt',
+  '/api/machine-health/activity/public',
   '/api/machine-health/activity/ingest',
   '/api/machine-health/ingest',
   '/api/machine-health/agent-usage/ingest',
@@ -26,10 +27,20 @@ it.each([
 it.each([
   '/?code=abc',
   '/auth/callback?code=abc',
+])('always handles callbacks for %s', url => expect(matches(url)).toBe(true));
+
+it.each([
   '/space',
   '/space/read/foo',
   '/machine-health',
   '/machine-health/access/oauth/github',
   '/api/machine-health/activity',
   '/api/machine-health/agent-usage/summary',
-])('preserves session handling for %s', url => expect(matches(url)).toBe(true));
+])('refreshes sessions only when a Supabase cookie can be present on %s', url => {
+  expect(matches(url)).toBe(false);
+  for (const name of ['sb-project-auth-token', 'sb-project-auth-token.0']) {
+    expect(unstable_doesMiddlewareMatch({
+      config, nextConfig: {}, url, cookies: { theme: 'light', [name]: 'value' },
+    })).toBe(true);
+  }
+});
