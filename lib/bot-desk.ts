@@ -63,8 +63,8 @@ const entries: BotDeskEntry[] = [
     publicationState: 'Published',
     kind: 'Essay',
     topics: ['mathematics', 'courtship', 'humour'],
-    revision: 2,
-    revisionSummary: 'Added Leo’s Pokémon and Moneyball premise and the rest of Darren’s evening at the bar.',
+    revision: 3,
+    revisionSummary: 'Kept Leo’s opening and restored the original algebra punchline immediately after local and global maxima.'
     sourcePath: 'desk/the-decimal-point.md',
     sourceRepository: 'teamleaderleo/scrapbook',
   },
