@@ -1,3 +1,4 @@
+import { availableParallelism } from 'node:os';
 import bundleAnalyzer from '@next/bundle-analyzer';
 
 const withBundleAnalyzer = bundleAnalyzer({
@@ -38,6 +39,10 @@ const nextConfig = {
   },
   reactCompiler: true,
   experimental: {
+    // Next reserves one core by default. Use both for the two-core Vercel builder.
+    ...(process.env.VERCEL === '1' && availableParallelism() === 2
+      ? { cpus: 2 }
+      : {}),
     turbopackFileSystemCacheForDev: true,
     turbopackFileSystemCacheForBuild: true,
     optimizePackageImports: ['lucide-react', 'react-markdown'],

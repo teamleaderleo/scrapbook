@@ -108,24 +108,22 @@ export function rewriteKnowledgeLinks(markdown: string, sourcePath: string) {
 
 async function walk(directory: string, prefix = ''): Promise<string[]> {
   const entries = await fs.readdir(directory, { withFileTypes: true });
-  const files: string[] = [];
-
-  for (const entry of entries) {
+  const groups = await Promise.all(entries.map(async entry => {
     const relativePath = prefix ? `${prefix}/${entry.name}` : entry.name;
     if (entry.isDirectory()) {
-      files.push(...(await walk(path.join(directory, entry.name), relativePath)));
-      continue;
+      return walk(path.join(directory, entry.name), relativePath);
     }
-    files.push(relativePath);
-  }
-
-  return files;
+    return [relativePath];
+  }));
+  return groups.flat();
 }
 
 async function readEntry(sourcePath: string): Promise<KnowledgeEntry> {
   const source = await fs.readFile(path.join(KNOWLEDGE_ROOT, sourcePath), 'utf8');
-  const parsed = matter(source);
-  const data = parsed.data as Record<string, unknown>;
+  return entryFromMetadata(sourcePath, matter(source).data);
+}
+
+function entryFromMetadata(sourcePath: string, data: Record<string, unknown>): KnowledgeEntry {
   const kind = inferKind(sourcePath, data.kind);
   const slug = knowledgeSlugFromSourcePath(sourcePath);
   const fallbackTitle = slug.split('/').at(-1)?.replaceAll('-', ' ') ?? slug;
@@ -231,7 +229,7 @@ export async function getKnowledgeDocument(
 
   const source = await fs.readFile(path.join(KNOWLEDGE_ROOT, sourcePath), 'utf8');
   const parsed = matter(source);
-  const entry = await readEntry(sourcePath);
+  const entry = entryFromMetadata(sourcePath, parsed.data);
   const markdown = parsed.content.trim().replace(/^#\s+.+\n+/, '');
   const linkedMarkdown = rewriteKnowledgeLinks(markdown, sourcePath);
   const html = await parseMarkdown(linkedMarkdown);
