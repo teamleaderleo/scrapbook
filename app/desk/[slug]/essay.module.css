@@ -20,6 +20,7 @@
   color: hsl(var(--muted-foreground));
 }
 .heading dl div { display: flex; gap: .25rem; }
+.heading dt { flex-shrink: 0; }
 .heading dd { color: hsl(var(--foreground)); }
 .tools { min-height: 46px; border-block: 1px solid hsl(var(--border)); }
 .tools > div { display: flex; flex-wrap: wrap; }
