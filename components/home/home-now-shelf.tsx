@@ -5,7 +5,6 @@ import { publicLearningRecords } from '@/lib/learning-records';
 import { getKnowledgeIndex } from '@/lib/knowledge';
 import { workRecordUpdatedAt, workRecords } from '@/lib/work-records';
 import Link from 'next/link';
-import styles from '@/app/page.module.css';
 
 export async function HomeNowShelf() {
   const index = await getKnowledgeIndex();
@@ -68,21 +67,48 @@ export async function HomeNowShelf() {
   return (
     <section
       aria-labelledby="home-now-title"
-      className={styles.now}
+      className="min-w-0"
       data-home-now-shelf
     >
-      <h2 id="home-now-title">Latest changes</h2>
-      <ul>
+      <h1
+        id="home-now-title"
+        className="border-b border-border pb-3 text-base font-semibold"
+      >
+        Latest changes
+      </h1>
+      <ul className="divide-y divide-border/60">
         {items.map(item => (
-          <li key={item.href} className={item.kind === 'Writing' ? styles.lead : undefined}>
-            <Link href={item.href} prefetch={false} data-home-now-kind={item.kind}>
-              <span className={styles.label}>
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              prefetch={false}
+              data-home-now-kind={item.kind}
+              className="grid gap-1 py-3 hover:bg-muted/40 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-5"
+            >
+              <span className="text-xs leading-5 text-muted-foreground">
                 {item.kind}
-                <time dateTime={item.date}>{item.date}</time>
+                <time
+                  dateTime={item.date}
+                  className="ml-3 tabular-nums sm:ml-0 sm:block"
+                >
+                  {item.date}
+                </time>
               </span>
-              <span className={styles.title}><CensorReveal text={item.title} /></span>
-              <span className={styles.note}><CensorReveal text={item.note} /></span>
-              {item.kind === 'Writing' && <span className={styles.read}>Read the piece →</span>}
+              <span className="min-w-0">
+                <span className="block text-sm font-semibold">
+                  <CensorReveal text={item.title} />
+                </span>
+                <span
+                  className="mt-1 overflow-hidden text-xs leading-5 text-muted-foreground"
+                  style={{
+                    display: '-webkit-box',
+                    WebkitLineClamp: 2,
+                    WebkitBoxOrient: 'vertical',
+                  }}
+                >
+                  <CensorReveal text={item.note} />
+                </span>
+              </span>
             </Link>
           </li>
         ))}
