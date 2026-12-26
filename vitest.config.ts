@@ -49,7 +49,13 @@ export default defineConfig({
     projects: [
       {
         extends: true,
-        test: { name: 'shared', include: shared, exclude, isolate: false },
+        test: {
+          name: 'shared',
+          include: shared,
+          exclude,
+          pool: 'threads',
+          poolOptions: { threads: { singleThread: true, isolate: false } },
+        },
       },
       {
         extends: true,
