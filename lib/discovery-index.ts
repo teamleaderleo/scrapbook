@@ -11,16 +11,19 @@ export async function getDiscoveryIndex(): Promise<DiscoveryItem[]> {
   const knowledge = await getKnowledgeIndex();
   const items: DiscoveryItem[] = [
     ...botDeskEntries
-      .filter(entry => entry.publicationState === 'Published')
-      .map(entry => ({
-        href: `/desk/${entry.slug}`,
-        ...getBotDeskDisplayCopy(entry),
-        summary: getBotDeskDisplayCopy(entry).blurb,
-        kind: 'Workbench' as const,
-        topics: entry.topics,
-        date: entry.date,
-      })),
-    ...knowledge.concepts.map(entry => ({
+      .filter((entry) => entry.publicationState === 'Published')
+      .map((entry) => {
+        const { title, blurb } = getBotDeskDisplayCopy(entry);
+        return {
+          href: `/desk/${entry.slug}`,
+          title,
+          summary: blurb,
+          kind: 'Workbench' as const,
+          topics: entry.topics,
+          date: entry.date,
+        };
+      }),
+    ...knowledge.concepts.map((entry) => ({
       href: `/knowledge/${entry.slug}`,
       title: entry.title,
       summary: entry.summary ?? '',
@@ -28,7 +31,7 @@ export async function getDiscoveryIndex(): Promise<DiscoveryItem[]> {
       topics: [entry.trunk ?? ''],
       date: entry.updated ?? entry.created,
     })),
-    ...publicLearningRecords.map(entry => ({
+    ...publicLearningRecords.map((entry) => ({
       href: entry.canonicalUrl,
       title: entry.title,
       summary: entry.spark,
@@ -36,9 +39,9 @@ export async function getDiscoveryIndex(): Promise<DiscoveryItem[]> {
       topics: entry.topics,
       date: entry.revisions.at(-1)?.createdAt.slice(0, 10),
     })),
-    ...workRecords.map(entry => ({
+    ...workRecords.map((entry) => ({
       href:
-        entry.evidence.find(evidence => evidence.href.startsWith('/work/'))
+        entry.evidence.find((evidence) => evidence.href.startsWith('/work/'))
           ?.href ?? `/work#${entry.id}`,
       title: entry.title,
       summary: entry.summary,
@@ -46,14 +49,14 @@ export async function getDiscoveryIndex(): Promise<DiscoveryItem[]> {
       topics: [entry.kind],
     })),
     ...siteNavigationGroups
-      .flatMap(group => group.items)
+      .flatMap((group) => group.items)
       .filter(
-        entry =>
+        (entry) =>
           !entry.external &&
           entry.surface !== 'private' &&
           entry.href.startsWith('/')
       )
-      .map(entry => ({
+      .map((entry) => ({
         href: entry.href,
         title: entry.label,
         summary: entry.description,
@@ -64,7 +67,7 @@ export async function getDiscoveryIndex(): Promise<DiscoveryItem[]> {
   // Only public, deliberately projected metadata leaves the server.
   return Array.from(
     new Map(
-      items.map(item => [
+      items.map((item) => [
         item.href,
         {
           href: item.href,

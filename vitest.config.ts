@@ -61,6 +61,7 @@ export default defineConfig({
         extends: true,
         test: {
           name: 'isolated',
+          pool: 'threads',
           include: ['**/*.test.ts'],
           exclude: [...exclude, ...shared],
         },

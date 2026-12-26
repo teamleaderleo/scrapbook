@@ -1,7 +1,6 @@
 'use client';
 
 import { PaperCreature } from '@/components/paper-creature';
-import { motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
 const PET_COUNT_STORAGE_KEY = 'scrapbook:scraplet:pets:v1';
@@ -49,7 +48,6 @@ export function ScrapbookPet({
   activity?: number;
   updating?: boolean;
 }) {
-  const reduceMotion = useReducedMotion();
   const [pets, setPets] = useState(0);
   const [globalPets, setGlobalPets] = useState<number | null>(null);
   const status = updating ? 'sniffing' : activity > 0 ? 'awake' : 'napping';
@@ -131,14 +129,13 @@ export function ScrapbookPet({
   };
 
   return (
-    <motion.button
+    <button
       type="button"
       data-scrapbook-pet
       data-pets={pets}
       data-global-pets={globalPets ?? 'unavailable'}
       aria-label={`Pet Scraplet, the scrapbook dinosaur. Scraplet is ${status}. ${pets} pets from you${globalPets === null ? '' : `, ${globalPets} worldwide`}.`}
       title={`Pet Scraplet · ${status}`}
-      whileTap={reduceMotion ? undefined : { scale: 0.96 }}
       onClick={petScraplet}
       className="group/pet relative flex min-h-56 w-full flex-col overflow-hidden rounded-[1.1rem] border border-border/70 bg-background/48 px-4 py-3 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.24)] transition-colors duration-150 hover:bg-background/68 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:min-h-64 lg:min-h-56"
     >
@@ -158,20 +155,14 @@ export function ScrapbookPet({
         className="pointer-events-none absolute left-1/2 top-[59%] h-2.5 w-32 -translate-x-1/2 rounded-full bg-foreground/10 shadow-[0_0_12px_hsl(var(--foreground)/0.08)] sm:w-40"
       />
 
-      <motion.span
+      <span
         key={pets}
-        initial={false}
-        animate={
-          reduceMotion || pets === 0
-            ? undefined
-            : { y: [0, -4, 0], rotate: [0, -2, 2, 0] }
-        }
-        transition={{ duration: 0.38, ease: [0.2, 0.75, 0.2, 1] }}
+        data-pet-bounce={pets > 0 || undefined}
         className="relative grid flex-1 place-items-center py-1"
         aria-hidden="true"
       >
         <PaperCreature pose={pose} size="hero" label="" />
-      </motion.span>
+      </span>
 
       <span className="relative flex items-end justify-between gap-3 border-t border-dashed border-border/70 pt-2.5">
         <span className="min-w-0">
@@ -188,6 +179,6 @@ export function ScrapbookPet({
       <span className="sr-only" aria-live="polite">
         {message}
       </span>
-    </motion.button>
+    </button>
   );
 }

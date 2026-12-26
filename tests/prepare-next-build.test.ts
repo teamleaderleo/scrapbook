@@ -1,7 +1,8 @@
-import { mkdir, mkdtemp, readFile, symlink, writeFile } from 'node:fs/promises';
+import { readdir, mkdir, mkdtemp, readFile, symlink, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { prepareDeskMarkup } from '../scripts/desk-markup.mjs';
 
 import {
   acquireNextDevLock,
@@ -249,5 +250,32 @@ describe('runNextBuild', () => {
       })
     ).rejects.toThrow("Next's dev output is active");
     expect(runBuild).not.toHaveBeenCalled();
+  });
+});
+
+describe('Workbench build cache', () => {
+  it('escapes raw HTML, repairs broken entries and keys on content and dependencies', async () => {
+    const root = await temporaryProject();
+    const desk = path.join(root, 'public', 'desk');
+    const lock = path.join(root, 'pnpm-lock.yaml');
+    const file = path.join(desk, 'entry.md');
+    await mkdir(desk, { recursive: true });
+    await writeFile(lock, 'version-one');
+    await writeFile(file, '# Title\n\nHello **world** <b>literal</b>');
+    const cache = await prepareDeskMarkup(root);
+    const [name] = await readdir(cache);
+    const item = path.join(cache, name);
+    const original = await readFile(item, 'utf8');
+    expect(JSON.parse(original).html).toBe(
+      '<p>Hello <strong>world</strong> &lt;b&gt;literal&lt;/b&gt;</p>'
+    );
+    await writeFile(item, '{');
+    await prepareDeskMarkup(root);
+    expect(await readFile(item, 'utf8')).toBe(original);
+    await writeFile(file, '# Title\n\nChanged');
+    await prepareDeskMarkup(root);
+    expect(await readdir(cache)).toHaveLength(2);
+    await writeFile(lock, 'version-two');
+    expect(await prepareDeskMarkup(root)).not.toBe(cache);
   });
 });

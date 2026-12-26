@@ -1,6 +1,6 @@
 import { marked } from 'marked';
 import sanitizeHtml from 'sanitize-html';
-import { createHighlighter } from 'shiki';
+import type { createHighlighter } from 'shiki';
 
 // ----- marked config -----
 marked.setOptions({
@@ -44,10 +44,10 @@ function getHighlighterPromise(): Promise<HighlighterType> {
 
   if (!g[SHIKI_KEY]) {
     // Create ONCE per process. Subsequent imports reuse this promise.
-    g[SHIKI_KEY] = createHighlighter({
+    g[SHIKI_KEY] = import('shiki').then(({ createHighlighter }) => createHighlighter({
       themes: ['one-light', 'catppuccin-macchiato'],
       langs: ['python', 'javascript', 'typescript', 'jsx', 'tsx', 'bash', 'sql', 'json'],
-    });
+    }));
   }
 
   return g[SHIKI_KEY]!;

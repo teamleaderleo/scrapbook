@@ -1,0 +1,62 @@
+@keyframes scraplet-bob {
+  50% {
+    translate: 0 var(--lift, -1.5px);
+  }
+}
+@keyframes scraplet-wiggle {
+  33% {
+    rotate: -2deg;
+  }
+  67% {
+    rotate: 2deg;
+  }
+}
+@keyframes scraplet-tail {
+  50% {
+    rotate: var(--swing, -2deg);
+  }
+}
+@keyframes scraplet-wag {
+  33% {
+    rotate: -8deg;
+  }
+  67% {
+    rotate: 6deg;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-scrapbook-pet]:active {
+    scale: 0.96;
+  }
+  [data-paper-creature] {
+    --lift: -1.5px;
+    animation: scraplet-bob 2.8s ease-in-out infinite;
+  }
+  [data-paper-creature-tail] {
+    animation: scraplet-tail 2.8s ease-in-out infinite;
+  }
+  [data-paper-creature][data-pose='napping'] {
+    --lift: 1px;
+    --swing: 1deg;
+    animation-duration: 3.6s;
+  }
+  [data-pose='napping'] [data-paper-creature-tail] {
+    animation-duration: 3.8s;
+  }
+  :is([data-pose='sniffing'], [data-pose='carrying'])
+    [data-paper-creature-tail] {
+    animation: scraplet-wag 0.7s ease-in-out infinite;
+  }
+  [data-pet-bounce],
+  [data-paper-creature][data-pose='celebrating'] {
+    --lift: -5px;
+    animation-name: scraplet-bob, scraplet-wiggle;
+    animation-duration: 0.42s;
+    animation-iteration-count: 1;
+    animation-timing-function: cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+  [data-pet-bounce] {
+    --lift: -4px;
+    animation-duration: 0.38s;
+  }
+}

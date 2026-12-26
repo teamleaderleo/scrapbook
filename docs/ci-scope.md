@@ -6,7 +6,7 @@ Scrapbook keeps hosted CI boring and short: lint plus unit tests in one job, and
 
 For ordinary code changes, GitHub Actions runs two independent lanes:
 
-- **quality** — ESLint and the full Vitest suite;
+- **quality** — ESLint and Python collector tests run together, then Vitest runs with the full runner CPU budget;
 - **build** — the production Next.js build, including Next.js' TypeScript validation.
 
 Pure Markdown changes skip the workflow. Pushes to `main` use the same lanes as pull requests.
@@ -15,9 +15,11 @@ Do not add a separate hosted `pnpm typecheck` step beside `next build`. Next.js 
 
 The build lane restores `.next/cache` across commits with a key scoped to the pnpm lockfile. Next.js 16.3's `turbopackFileSystemCacheForBuild` then reuses production Turbopack compilation state. A lockfile change intentionally starts a fresh cache lineage; ordinary source edits reuse the latest compatible cache. The flag is experimental, so if a cached build ever produces stale or otherwise suspect output, remove the flag and the `.next/cache` Actions step first and rebuild cold.
 
+The production build wrapper caches public Workbench article markup under `.next/cache/desk`. Each entry depends on the exact article body, renderer script, Node version and lockfile. Clear that directory to force a cold render. Runtime regeneration and development use ReactMarkdown directly. GitHub and Vercel keep independent caches because the GitHub build uses test Supabase settings.
+
 The quality lane restores `.eslintcache` across commits, keyed by the pnpm lockfile and ESLint configuration. ESLint uses its content-hash cache strategy so unchanged files remain reusable after a fresh Git checkout even though filesystem timestamps changed.
 
-Vitest runs a list of stateless suites together on one worker thread alongside isolated forks. New files default to isolated forks. Keep tests that mock imports, replace globals, mutate environment variables or need a clean module cache in the isolated group. Compare test counts across both projects when editing the list.
+Vitest runs a list of stateless suites together on one worker thread alongside isolated worker threads. New files default to isolated workers. Keep tests that mock imports, replace globals, mutate environment variables or need a clean module cache in the isolated group. Compare test counts across both projects when editing the list.
 
 On two-core Vercel builders, Next uses both cores for page generation. Other hosts retain their default worker counts. Compare the page count, generation time and peak memory on the next production build. Remove the conditional cpus override in next.config.mjs if memory or build time regresses.
 

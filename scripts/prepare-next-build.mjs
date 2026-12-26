@@ -161,13 +161,18 @@ export async function prepareNextBuild({
 }
 
 async function runNextBuildProcess({ projectRoot, buildArguments }) {
+  const { prepareDeskMarkup } = await import('./desk-markup.mjs');
+  const directory = await prepareDeskMarkup(projectRoot).catch(error => {
+    console.warn('Workbench cache unavailable, using the page renderer', error.message);
+    return '';
+  });
   const nextCli = require.resolve('next/dist/bin/next');
   const result = spawnSync(
     process.execPath,
     [nextCli, 'build', ...buildArguments],
     {
       cwd: projectRoot,
-      env: process.env,
+      env: { ...process.env, SCRAPBOOK_BUILD_MARKUP: directory },
       stdio: 'inherit',
     }
   );

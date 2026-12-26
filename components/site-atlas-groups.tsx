@@ -28,12 +28,13 @@ import {
   Sparkles,
   Sun,
   Twitter,
+  X,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { toast } from 'sonner';
-export { Toaster } from './ui/sonner';
+import { Toaster } from './ui/sonner';
 
 function ItemIcon({ id }: { id: string }) {
   const className = 'h-4 w-4';
@@ -201,7 +202,7 @@ export function AtlasGroups() {
       data-site-atlas-scroll
     >
       <div className="grid gap-5 lg:grid-cols-2 lg:gap-6">
-        {siteNavigationGroups.map(group => (
+        {siteNavigationGroups.map((group) => (
           <section
             key={group.id}
             aria-labelledby={`site-atlas-${group.id}`}
@@ -217,12 +218,8 @@ export function AtlasGroups() {
               {group.description}
             </p>
             <div className="grid gap-2 sm:grid-cols-2">
-              {group.items.map(item => (
-                <AtlasLink
-                  key={item.id}
-                  item={item}
-                  pathname={pathname}
-                />
+              {group.items.map((item) => (
+                <AtlasLink key={item.id} item={item} pathname={pathname} />
               ))}
               {group.id === 'connections' ? (
                 <>
@@ -235,5 +232,58 @@ export function AtlasGroups() {
         ))}
       </div>
     </div>
+  );
+}
+
+export function AtlasPanel({
+  open,
+  setOpen,
+  trigger,
+}: {
+  open: boolean;
+  setOpen: (value: boolean) => void;
+  trigger: React.RefObject<HTMLButtonElement | null>;
+}) {
+  return (
+    <Dialog.Root open={open} onOpenChange={setOpen}>
+      <Dialog.Portal>
+        <Dialog.Overlay
+          className="fixed inset-0 z-[70] bg-black/60 data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 motion-reduce:animate-none"
+          data-site-atlas-overlay
+        />
+        <Dialog.Content
+          className="fixed inset-0 z-[80] flex min-w-0 flex-col overflow-hidden bg-background text-foreground shadow-2xl outline-none [contain:layout_paint] data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 motion-reduce:animate-none sm:inset-4 sm:mx-auto sm:max-w-6xl sm:rounded-[1.5rem] sm:border sm:border-border/70 lg:inset-y-6"
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            trigger.current?.focus();
+          }}
+          data-site-atlas
+        >
+          <header className="flex shrink-0 items-start gap-4 border-b border-border/70 bg-card/90 px-4 py-[max(1rem,env(safe-area-inset-top))] sm:px-6 sm:py-5">
+            <div className="min-w-0 flex-1">
+              <Dialog.Title className="text-3xl font-semibold tracking-[-0.03em]">
+                Atlas
+              </Dialog.Title>
+              <Dialog.Description className="mt-1 max-w-2xl text-sm leading-5 text-muted-foreground">
+                Routes, repositories, and external profiles.
+              </Dialog.Description>
+            </div>
+            <Dialog.Close asChild>
+              <button
+                type="button"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border/70 bg-background hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                aria-label="Close site atlas"
+                data-site-atlas-close
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </Dialog.Close>
+          </header>
+
+          <AtlasGroups />
+        </Dialog.Content>
+      </Dialog.Portal>
+      <Toaster />
+    </Dialog.Root>
   );
 }

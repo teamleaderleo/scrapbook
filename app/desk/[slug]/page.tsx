@@ -13,9 +13,37 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+
+// The build wrapper supplies this directory only during static generation.
+// Dev, runtime regeneration and cache misses use the same ReactMarkdown
+// renderer directly. Never trace build cache files into deployed functions.
+async function deskMarkup(content: string) {
+  'use cache';
+  const directory = process.env.SCRAPBOOK_BUILD_MARKUP;
+  if (!directory) return;
+  const key = createHash('sha256').update(content).digest('hex');
+  try {
+    const file = path.join(
+      /* turbopackIgnore: true */ directory,
+      key + '.json'
+    );
+    const { html, checksum } = JSON.parse(await readFile(file, 'utf8'));
+    if (
+      typeof html === 'string' &&
+      createHash('sha256').update(html).digest('hex') === checksum
+    ) {
+      return { __html: html };
+    }
+  } catch {
+    return;
+  }
+}
 
 export function generateStaticParams() {
-  return botDeskEntries.map(entry => ({ slug: entry.slug }));
+  return botDeskEntries.map((entry) => ({ slug: entry.slug }));
 }
 
 export async function generateMetadata({
@@ -59,6 +87,7 @@ export default async function BotDeskArticlePage({
   const entry = await getBotDeskDocument(slug);
   if (!entry) notFound();
   const display = getBotDeskDisplayCopy(entry);
+  const markup = await deskMarkup(entry.content);
   const related = getRelatedScrapbookRefs('desk', entry.slug);
 
   return (
@@ -147,15 +176,20 @@ export default async function BotDeskArticlePage({
               <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
                 Topics
               </dt>
-              <dd className="mt-1 text-foreground">{entry.topics.join(' · ')}</dd>
+              <dd className="mt-1 text-foreground">
+                {entry.topics.join(' · ')}
+              </dd>
             </div>
           </dl>
         </header>
 
         <RememberVisit href={`/desk/${entry.slug}`} />
         <article className="mx-auto max-w-3xl pt-10">
-          <div className="prose prose-neutral max-w-none dark:prose-invert prose-headings:font-serif prose-headings:tracking-tight prose-p:leading-8 prose-li:leading-7 prose-pre:overflow-x-auto">
-            <ReactMarkdown>{entry.content}</ReactMarkdown>
+          <div
+            className="prose prose-neutral max-w-none dark:prose-invert prose-headings:font-serif prose-headings:tracking-tight prose-p:leading-8 prose-li:leading-7 prose-pre:overflow-x-auto"
+            dangerouslySetInnerHTML={markup}
+          >
+            {markup ? null : <ReactMarkdown>{entry.content}</ReactMarkdown>}
           </div>
           {entry.revisionSummary ? (
             <aside className="mt-12 border-t border-border pt-5 text-sm leading-7 text-muted-foreground">
