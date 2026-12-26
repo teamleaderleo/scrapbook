@@ -1,5 +1,7 @@
 'use client';
 
+import { timeBuckets } from './time-buckets';
+
 import type {
   CodexTokenSample,
   CodexTokenSource,
@@ -221,13 +223,10 @@ export function buildPublicActivityBins(
   const { bins, binMs } = RANGE_CONFIG[range];
   const alignedEnd = Math.ceil(now / binMs) * binMs;
   const start = alignedEnd - bins * binMs;
-  return Array.from({ length: bins }, (_, index) => {
+  const resources = timeBuckets(samples, row => row.checkedAt, start, RANGE_CONFIG[range]);
+  return resources.map((included, index) => {
     const binStart = start + index * binMs;
     const binEnd = binStart + binMs;
-    const included = samples.filter(sample => {
-      const checkedAt = Date.parse(sample.checkedAt);
-      return checkedAt >= binStart && checkedAt < binEnd;
-    });
     const diskValues = included
       .filter(
         sample => sample.diskReadMibS !== null || sample.diskWriteMibS !== null
@@ -292,13 +291,10 @@ function buildCodexBins(
   const completeHourEnd = Math.floor(now / HOUR_MS) * HOUR_MS;
   const start = completeHourEnd - bins * binMs;
 
-  return Array.from({ length: bins }, (_, index) => {
+  const windows = timeBuckets(samples, row => row.windowStartedAt, start, RANGE_CONFIG[range]);
+  return windows.map((included, index) => {
     const binStart = start + index * binMs;
     const binEnd = binStart + binMs;
-    const included = samples.filter(sample => {
-      const windowStartedAt = Date.parse(sample.windowStartedAt);
-      return windowStartedAt >= binStart && windowStartedAt < binEnd;
-    });
     const counted = included.filter(
       sample => sample.accountingState === 'counted'
     );
@@ -1075,18 +1071,17 @@ export function buildWindowsVmBins(
 ) {
   const { bins, binMs } = RANGE_CONFIG[range];
   const end = Math.ceil(now / binMs) * binMs;
-  return Array.from({ length: bins }, (_, index) => {
+  const windows = timeBuckets(
+    samples.filter(row => row.host === 'big-red'),
+    row => row.checkedAt,
+    end - bins * binMs,
+    RANGE_CONFIG[range]
+  );
+  return windows.map((included, index) => {
     const start = end - (bins - index) * binMs;
-    const observed = samples
-      .filter(
-        sample =>
-          sample.host === 'big-red' &&
-          Date.parse(sample.checkedAt) >= start &&
-          Date.parse(sample.checkedAt) < start + binMs
-      )
-      .flatMap(sample =>
-        sample.windowsVm?.source === 'libvirt' ? [sample.windowsVm] : []
-      );
+    const observed = included.flatMap(sample =>
+      sample.windowsVm?.source === 'libvirt' ? [sample.windowsVm] : []
+    );
     const measured = (values: (number | null)[]) =>
       values.filter((value): value is number => value !== null);
     const memory = measured(observed.map(vm => vm.resident_gib));

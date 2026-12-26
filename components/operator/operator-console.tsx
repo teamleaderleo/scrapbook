@@ -224,6 +224,7 @@ export function OperatorConsole({
               </h1>
             </div>
             <Link
+              prefetch={false}
               href="/operator"
               className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >

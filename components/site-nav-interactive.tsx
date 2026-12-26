@@ -37,7 +37,7 @@ function TimeLink({ active }: { active: boolean }) {
   return (
     <Link
       href="/time"
-      prefetch
+      prefetch={false}
       aria-current={active ? 'page' : undefined}
       data-site-time
       className={`group inline-flex h-12 shrink-0 items-center gap-1.5 border-r border-border/60 px-3 text-xs font-semibold transition-colors hover:bg-muted/75 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none ${
@@ -74,7 +74,7 @@ export function SiteNavBar() {
         <div className="flex h-full min-w-0 items-center">
           <Link
             href="/"
-            prefetch
+            prefetch={false}
             aria-current={pathname === '/' ? 'page' : undefined}
             data-site-home
             className="inline-flex h-12 min-w-0 flex-1 items-center truncate border-r border-border/60 px-3 text-sm font-bold tracking-tight transition-colors hover:bg-muted/55 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:max-w-none sm:flex-none sm:px-4 sm:text-base"
@@ -93,7 +93,7 @@ export function SiteNavBar() {
                 <Link
                   key={item.id}
                   href={item.href}
-                  prefetch
+                  prefetch={false}
                   aria-current={active ? 'page' : undefined}
                   data-site-primary-link={item.id}
                   className={`relative inline-flex h-12 min-w-0 flex-1 items-center justify-center border-r border-border/45 px-2 text-xs font-medium transition-colors first:border-l focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring lg:px-4 lg:text-sm ${

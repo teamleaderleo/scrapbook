@@ -32,6 +32,7 @@ export default function BotDeskPage() {
             Workbench
           </h1>
           <Link
+            prefetch={false}
             href="/journal"
             className="inline-flex min-h-[44px] items-center text-sm text-muted-foreground underline underline-offset-4"
           >

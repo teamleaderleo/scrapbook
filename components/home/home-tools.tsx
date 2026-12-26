@@ -34,6 +34,7 @@ export function HomeTools() {
         <div className="divide-y divide-border/60">
           {tools.map(tool => (
             <Link
+              prefetch={false}
               key={tool.href}
               href={tool.href}
               className="flex min-h-[64px] items-center gap-4 py-3 hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

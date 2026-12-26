@@ -41,6 +41,7 @@ export function ScrapbookRelated({
         {references.map(reference => (
           <li key={`${reference.surface}:${reference.id}`}>
             <Link
+              prefetch={false}
               href={reference.href}
               className="group flex min-h-[44px] flex-col justify-center rounded-lg border border-border/65 bg-background/40 px-3 py-2.5 transition-colors hover:border-foreground/25 hover:bg-muted/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >

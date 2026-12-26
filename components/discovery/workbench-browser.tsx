@@ -4,6 +4,11 @@ import Link from 'next/link';
 import { CensorReveal } from '@/components/ui/censor-reveal';
 import { useBrowseQuery, controlClass } from './browse-controls';
 
+const dateFormat = new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'medium',
+  timeZone: 'UTC',
+});
+
 export type WorkbenchListItem = {
   slug: string;
   title: string;
@@ -93,10 +98,7 @@ export function WorkbenchBrowser({
                 dateTime={entry.date}
                 className="pt-1 text-xs tabular-nums text-muted-foreground"
               >
-                {new Intl.DateTimeFormat('en-GB', {
-                  dateStyle: 'medium',
-                  timeZone: 'UTC',
-                }).format(new Date(`${entry.date}T00:00:00Z`))}
+                {dateFormat.format(new Date(`${entry.date}T00:00:00Z`))}
               </time>
               <div className="min-w-0">
                 <h2 className="font-serif text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">

@@ -21,7 +21,6 @@ import {
   type NavigationKind,
 } from '@/lib/navigation-progress';
 
-const IDLE_PREFETCH_ROUTES = ['/', '/time', '/gallery', '/journal', '/atelier'];
 const NAVIGATION_START_EVENT = 'scrapbook:navigation-start';
 const NAVIGATION_CANCEL_EVENT = 'scrapbook:navigation-cancel';
 const NAVIGATION_ERROR_EVENT = 'scrapbook:navigation-error';
@@ -358,6 +357,8 @@ export function NavigationFeedback() {
   }, [clearCompletionFrame, freezeProgressAnimation, state.phase]);
 
   useEffect(() => {
+    // Public navigation links opt out of viewport prefetch. Share one warmup
+    // across hover, focus, touch and activation.
     const prefetch = (href: string) => {
       if (prefetched.current.has(href)) return;
       prefetched.current.add(href);
@@ -433,20 +434,6 @@ export function NavigationFeedback() {
     window.addEventListener(NAVIGATION_ERROR_EVENT, failProgrammaticNavigation);
     window.addEventListener('popstate', startHistoryNavigation);
 
-    const idlePrefetch = () => {
-      for (const href of IDLE_PREFETCH_ROUTES) {
-        if (href !== pathname) prefetch(href);
-      }
-    };
-
-    const windowWithIdle = window as typeof window & {
-      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-    const idleId = windowWithIdle.requestIdleCallback
-      ? windowWithIdle.requestIdleCallback(idlePrefetch, { timeout: 1800 })
-      : window.setTimeout(idlePrefetch, 900);
-
     return () => {
       document.removeEventListener('pointerover', prefetchFromEvent, true);
       document.removeEventListener('focusin', prefetchFromEvent, true);
@@ -456,8 +443,6 @@ export function NavigationFeedback() {
       window.removeEventListener(NAVIGATION_CANCEL_EVENT, cancelProgrammaticNavigation);
       window.removeEventListener(NAVIGATION_ERROR_EVENT, failProgrammaticNavigation);
       window.removeEventListener('popstate', startHistoryNavigation);
-      if (windowWithIdle.cancelIdleCallback) windowWithIdle.cancelIdleCallback(idleId);
-      else window.clearTimeout(idleId);
     };
   }, [
     beginNavigation,
@@ -465,7 +450,6 @@ export function NavigationFeedback() {
     clearCompletionFrame,
     clearPhaseTimers,
     freezeProgressAnimation,
-    pathname,
     router,
   ]);
 
