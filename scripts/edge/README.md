@@ -63,3 +63,7 @@ Run `node scripts/check-cpu-budget.mjs` against local production on port 3000
 (or set PORT). This guards static rendering and idle requests. Track Vercel
 Active CPU separately by route for equal traffic windows before and after
 cutover, along with Supabase invocations, database connections and errors.
+
+Run `node --experimental-strip-types scripts/check-chart-cpu.mjs` on Node 22
+to compare the chart grouping helper with the original repeated scans. The
+relative CPU check is local and independent of the Vercel measurements.
