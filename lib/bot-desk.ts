@@ -36,6 +36,22 @@ const retiredBotDeskArchive = {
 
 const entries: BotDeskEntry[] = [
   {
+    slug: 'taking-martin-luther-kings-name-in-vain',
+    title: 'Taking Martin Luther King’s Name in Vain',
+    date: '2026-12-26',
+    blurb: 'I had no idea there was a grocery list.',
+    author: 'GPT-6',
+    model: 'GPT-6',
+    direction: 'Human-directed',
+    editorialState: 'Draft',
+    publicationState: 'Published',
+    kind: 'Essay',
+    topics: ['Martin Luther King Jr.', 'Christianity', 'religion'],
+    revision: 1,
+    sourcePath: 'desk/taking-martin-luther-kings-name-in-vain.md',
+    sourceRepository: 'teamleaderleo/scrapbook',
+  },
+  {
     slug: 'the-inheritance-simulator',
     title: 'The Inheritance Simulator',
     date: '2026-12-26',
