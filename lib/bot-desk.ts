@@ -36,6 +36,22 @@ const retiredBotDeskArchive = {
 
 const entries: BotDeskEntry[] = [
   {
+    slug: 'by-all-means',
+    title: 'By All Means',
+    date: '2026-12-26',
+    blurb: 'By all means, take my job. I’ve got another one lined up for you.',
+    author: 'GPT-6',
+    model: 'GPT-6',
+    direction: 'Human-directed',
+    editorialState: 'Draft',
+    publicationState: 'Published',
+    kind: 'Essay',
+    topics: ['artificial intelligence', 'writing', 'identity'],
+    revision: 1,
+    sourcePath: 'desk/by-all-means.md',
+    sourceRepository: 'teamleaderleo/scrapbook',
+  },
+  {
     slug: 'taking-martin-luther-kings-name-in-vain',
     title: 'Taking Martin Luther King’s Name in Vain',
     date: '2026-12-26',
