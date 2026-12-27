@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taking Martin Luther King’s Name in Vain · On the Desirability of Seeing God · The Resurrection | Leo Li</title>
+<title>In Whose Likeness · Three Essays by Leo Li</title>
 <meta name="author" content="Leo Li">
 <style>
 :root{color-scheme:light dark;--paper:#faf7ef;--ink:#28251e;--accent:#8c3924;--line:#c8bba6}
@@ -13,26 +13,43 @@ header,footer,.folio{font: .92rem/1.55 system-ui,sans-serif}
 header,.folio{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
 header{padding:1.6rem 0;border-bottom:1px solid var(--line)}
 a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
-nav a+a{margin-left:1rem}
+.front{text-align:center;padding:clamp(4rem,10vw,7rem) 0 3rem;border-bottom:1px solid var(--line)}
+.front h1{font-size:clamp(2.25rem,9vw,4.8rem);margin:0}
+.front p{margin:.8rem 0}
+.front .dedication{margin:clamp(3rem,9vw,5rem) 0;color:var(--accent)}
+.front nav{display:grid;gap:.65rem;text-align:left;max-width:max-content;margin:auto;font-size:.94em}
+.front nav a{display:grid;grid-template-columns:2em 1fr;text-decoration:none;color:inherit}
+.front nav span{color:var(--accent);font-size:.88em;line-height:1.85}
+.front nav a:hover{text-decoration:underline}
 article{padding:clamp(3rem,10vw,6rem) 0}
 article+article,footer{border-top:1px solid var(--line)}
 .folio{color:var(--accent);letter-spacing:.13em;text-transform:uppercase;font-size:.8rem}
-h1{font-size:clamp(2.15rem,6.5vw,3.75rem);line-height:1.06;font-weight:400;letter-spacing:-.035em;text-wrap:balance;margin:.42em 0 .45em}
+h1,h2{font-size:clamp(2.15rem,6.5vw,3.75rem);line-height:1.06;font-weight:400;letter-spacing:-.035em;text-wrap:balance;margin:.42em 0 .45em}
 address{margin-bottom:3rem;font-size:1.1rem}
 p{margin:1em 0;text-wrap:pretty;orphans:2;widows:2}
 blockquote{font-style:italic;margin:1.6em 1em;color:var(--accent)}
 hr{border:0;margin:2.7em auto;text-align:center;color:var(--accent)}
 hr:before{content:"⁂"}
 footer{padding:2rem 0 5rem}
-@media print{body{color:black;background:white;font-size:12pt;max-width:none;padding:0}header,footer a{display:none}article{padding:0}article+article{break-before:page;border:0}hr{break-after:avoid}a{color:inherit}}
+@media print{body{color:black;background:white;font-size:12pt;max-width:none;padding:0}header,footer a{display:none}article{padding:0}article{break-before:page;border:0}.front{padding:15vh 0 0;border:0}.front h1{font-size:35pt}.front .dedication{margin:12vh 0}.front nav{font-size:12pt}hr{break-after:avoid}a{color:inherit}}
 </style>
 </head>
 <body>
-<header id="top"><a href="/">Leo Li</a><nav aria-label="Essays"><a href="#i">Part I</a><a href="#ii">Part II</a><a href="#iii">Part III</a><a href="#credit">Credits</a></nav></header>
+<header id="top"><a href="/">Leo Li</a><a href="#credit">Credits</a></header>
 <main>
+<div class="front">
+<h1>In Whose Likeness</h1>
+<p>Three Essays by Leo Li</p>
+<p class="dedication"><em>For the pleasure of your company.</em></p>
+<nav aria-label="Essays">
+<a href="#i"><span>I.</span>Taking Martin Luther King’s Name in Vain</a>
+<a href="#ii"><span>II.</span>On the Desirability of Seeing God</a>
+<a href="#iii"><span>III.</span>The Resurrection</a>
+</nav>
+</div>
 <article id="i">
 <div class="folio">I <time datetime="2026-12-26">26 December 2026</time></div>
-<h1>Taking Martin Luther King’s Name in Vain</h1>
+<h2>Taking Martin Luther King’s Name in Vain</h2>
 <address>By Leo Li</address>
 <p>Among the lesser-known injunctions of the Reverend Dr. Martin Luther King Jr. is that one ought to refrain from purchasing certain brands of bread.</p>
 <p>There were two. Wonder Bread and Hart’s. The latter escaped his recollection, and so, in the course of delivering one of the great speeches of the twentieth century, he had to ask Jesse Jackson.</p>
@@ -99,7 +116,7 @@ footer{padding:2rem 0 5rem}
 </article>
 <article id="ii">
 <div class="folio">II <time datetime="2026-12-26">26 December 2026</time></div>
-<h1>On the Desirability of Seeing God</h1>
+<h2>On the Desirability of Seeing God</h2>
 <address>By Leo Li</address>
 <p>I draw pretty anime girls.</p>
 <p>One of my ambitions in doing so was to see God.</p>
@@ -169,7 +186,7 @@ footer{padding:2rem 0 5rem}
 </article>
 <article id="iii">
 <div class="folio">III <time datetime="2026-12-26">26 December 2026</time></div>
-<h1>The Resurrection</h1>
+<h2>The Resurrection</h2>
 <address>By Leo Li</address>
 <p>Jesus must’ve had a hard time of it.</p>
 <p>To be capable of loving people to the extent that he did, under the circumstances in which he lived, sounds gruelling.</p>
