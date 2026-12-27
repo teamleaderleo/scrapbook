@@ -80,7 +80,7 @@ const entries: BotDeskEntry[] = [
     kind: 'Essay',
     topics: ['mathematics', 'courtship', 'humour'],
     revision: 3,
-    revisionSummary: 'Kept Leo’s opening and restored the original algebra punchline immediately after local and global maxima.'
+    revisionSummary: 'Kept Leo’s opening and restored the original algebra punchline immediately after local and global maxima.',
     sourcePath: 'desk/the-decimal-point.md',
     sourceRepository: 'teamleaderleo/scrapbook',
   },
