@@ -127,3 +127,7 @@ And I’ve been thinking about how much time I’d like to spend with him, and w
 Once a week would be nice.
 
 I could do Sundays.
+
+***
+
+[Continue to Part II, *On the Desirability of Seeing God*, in Leo Li’s collected edition](https://teamleaderleo.com/essays/december-2026.html#ii)
