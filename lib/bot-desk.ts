@@ -36,6 +36,22 @@ const retiredBotDeskArchive = {
 
 const entries: BotDeskEntry[] = [
   {
+    slug: 'office-passable',
+    title: 'Office Passable',
+    date: '2026-12-29',
+    blurb: 'We went looking for the most pedestrian men’s shoe in America. Mark from Colgate had already bought it.',
+    author: 'Leo Li and ChatGPT',
+    model: 'GPT-6',
+    direction: 'Human-directed',
+    editorialState: 'Draft',
+    publicationState: 'Published',
+    kind: 'Essay',
+    topics: ['fashion', 'shoes', 'taste', 'conversation'],
+    revision: 1,
+    sourcePath: 'desk/office-passable.md',
+    sourceRepository: 'teamleaderleo/scrapbook',
+  },
+  {
     slug: 'by-all-means',
     title: 'By All Means',
     date: '2026-12-26',
