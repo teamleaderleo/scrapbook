@@ -36,6 +36,22 @@ const retiredBotDeskArchive = {
 
 const entries: BotDeskEntry[] = [
   {
+    slug: 'contemporary-to-whom',
+    title: 'Contemporary to Whom?',
+    date: '2026-12-29',
+    blurb: 'Jensen Huang puts on the apology jacket. Leo catches himself halfway through saying Haider Ackermann feels more like the present.',
+    author: 'Leo Li and ChatGPT',
+    model: 'GPT-6',
+    direction: 'Human-directed',
+    editorialState: 'Draft',
+    publicationState: 'Published',
+    kind: 'Essay',
+    topics: ['fashion', 'desire', 'zeitgeist', 'conversation'],
+    revision: 1,
+    sourcePath: 'desk/contemporary-to-whom.md',
+    sourceRepository: 'teamleaderleo/scrapbook',
+  },
+  {
     slug: 'office-passable',
     title: 'Office Passable',
     date: '2026-12-29',
