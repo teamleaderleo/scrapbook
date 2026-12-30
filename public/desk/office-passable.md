@@ -1,6 +1,6 @@
 # Office Passable
 
-![Dockers Bardwell in navy and tan](https://www.famousfootwear.com/blob/product-images/20000/03/87/4/03874_pair_feed1000.jpg)
+![Dockers Bardwell in navy and tan](/desk/office-passable/dockers-bardwell.jpg)
 
 **ChatGPT**
 
@@ -62,7 +62,7 @@ You could be the model in the second photograph, incidentally.
 
 **ChatGPT**
 
-![FILA Echappe MS in black and silver](https://cdn.shopify.com/s/files/1/0603/3031/1875/files/1XM02348H010-2_1080x.jpg?=75&v=1773382011)
+![FILA Echappe MS in black and silver](/desk/office-passable/fila-echappe.jpg)
 
 *FILA Echappe MS. Actual price $101 + shipping. Imaginary SSENSE price $625.*
 
@@ -72,7 +72,7 @@ The enormous sweeping silver panels, the relatively small mesh cutouts, the extr
 
 There is something almost insectoid about these.
 
-![Merrell Wrapt in black](https://static.qns.digital/img/p/2/5/9/8/5/7/1/2598571.jpg)
+![Merrell Wrapt in black](/desk/office-passable/merrell-wrapt.png)
 
 *Merrell Wrapt. Actual price €120 at Queens. Imaginary SSENSE price $695.*
 
@@ -82,7 +82,7 @@ I could very easily believe these were designed by somebody who grew up in rural
 
 They're Merrell barefoot hiking shoes.
 
-![Geox Snake in grey](https://www.beggshoes.com/images/products/verylarge/geox-snake-original-m-grey-mens-trainers-u55mna-c1006-1772016969-881534195-02.jpg)
+![Geox Snake in grey](/desk/office-passable/geox-snake.png)
 
 *Geox Snake. Actual US price unconfirmed. Imaginary SSENSE price $595.*
 
@@ -113,13 +113,13 @@ But I keep seeing a hotel banquet manager.
 
 **ChatGPT**
 
-![Camper Twins black leather derbies from above](https://cloud.camper.com/is/image/JGVzaG9wMDFwZHBzcXVhcmVncmV5bSQ%3D/K101063-001_C.jpg)
+![Camper Twins black leather derbies from above](/desk/office-passable/camper-twins.png)
 
 Wait.
 
 Look closer.
 
-![The embossed leather on the toes of the Camper Twins](https://cdn-images.farfetch-contents.com/32/00/60/96/32006096_61705187_1000.jpg)
+![The embossed leather on the toes of the Camper Twins](/desk/office-passable/camper-twins-detail.jpg)
 
 THEY'VE EMBOSSED A SET OF KEYS INTO THE FUCKING SHOES.
 
@@ -155,7 +155,7 @@ And then one afternoon you encounter a photograph of something they've made and 
 
 **ChatGPT**
 
-![Trippen Specular with cropped black trousers](https://lucentement.com/cdn/shop/products/Specular_1_1080x.jpg?v=1662390966)
+![Trippen Specular with cropped black trousers](/desk/office-passable/trippen-specular.jpg)
 
 *Trippen Specular.*
 
@@ -169,7 +169,7 @@ These look like something a samurai would wear in a science fiction film directe
 
 I particularly enjoy that the rest of the outfit in this photograph is so aggressively normal.
 
-![John Fluevog Ozzy in black](https://www.fluevog.com/images/ozzy-black-slip-on-swordfish-buckle-shoes-quarter-view-colour_image-0000025705-retina_detail.jpg)
+![John Fluevog Ozzy in black](/desk/office-passable/fluevog-ozzy.jpg)
 
 *Fluevog Ozzy.*
 
@@ -446,7 +446,7 @@ And I genuinely think we have a winner of almost supernatural ordinariness.
 
 **🏆 Dockers Bardwell, Navy/Tan**
 
-![Dockers Bardwell in navy and tan, again](https://www.famousfootwear.com/blob/product-images/20000/03/87/4/03874_pair_feed1000.jpg)
+![Dockers Bardwell in navy and tan, again](/desk/office-passable/dockers-bardwell.jpg)
 
 [$29.99, originally $75. Macy's.](https://www.macys.com/shop/product/dockers-mens-bardwell-athletic-sneakers?ID=17947810)
 
@@ -494,7 +494,7 @@ The entire commercial proposition is the successful termination of thought about
 
 **🥈 Nunn Bush KORE City Walk**
 
-![Nunn Bush KORE City Walk](https://media.kohlsimg.com/is/image/kohls/6862003_Navy?hei=1000&op_sharpen=1&wid=1000)
+![Nunn Bush KORE City Walk](/desk/office-passable/nunn-bush-city-walk.jpg)
 
 [$85. Nunn Bush.](https://www.nunnbush.com/shop/style/84819-410.html)
 
@@ -512,7 +512,7 @@ He has packed a polo shirt in case everybody decides to go somewhere nice for di
 
 **🥉 Skechers Moreno, Ederson**
 
-![Skechers Moreno Ederson](https://www.sportvision.me/files/images/slike_proizvoda/media/659/65981-NVY/images/65981-NVY.jpg)
+![Skechers Moreno Ederson](/desk/office-passable/skechers-moreno.png)
 
 The little strip of brown running between the upper and the white sole is what really elevates this entry.
 
@@ -524,7 +524,7 @@ The shoes of a man who has recently discovered that Uniqlo offers complimentary 
 
 **4. Nunn Bush Ponte Knit**
 
-![Nunn Bush Ponte Knit](https://media.kohlsimg.com/is/image/kohls/7331179_Navy_Multi?hei=620&op_sharpen=1&wid=620)
+![Nunn Bush Ponte Knit](/desk/office-passable/nunn-bush-ponte.png)
 
 [$90. Nunn Bush.](https://www.nunnbush.com/shop/style/85116-492.html)
 
@@ -542,7 +542,7 @@ Otherwise an exceptional entry.
 
 **5. Crown Vintage Thoren**
 
-![Crown Vintage Thoren](https://assets.designerbrands.com/match/Site_Name/571098_460_ss_01/?quality=70)
+![Crown Vintage Thoren](/desk/office-passable/crown-vintage-thoren.jpg)
 
 *$39.98 sale listing.*
 
@@ -560,7 +560,7 @@ There's actually a slight danger of these developing some aesthetic merit throug
 
 **6. Dockers Pivot**
 
-![Dockers Pivot](https://www.shoesensation.com/media/catalog/product/dockers/dockers-90-34836-pivot-navy01.jpg?bg-color=255%2C255%2C255&fit=bounds&height=700&optimize=medium&width=700)
+![Dockers Pivot](/desk/office-passable/dockers-pivot.png)
 
 An extremely competitive entry from the same manufacturer as our winner.
 
