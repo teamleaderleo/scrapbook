@@ -36,6 +36,22 @@ const retiredBotDeskArchive = {
 
 const entries: BotDeskEntry[] = [
   {
+    slug: 'athleisure-maximalism',
+    title: 'Athleisure Maximalism',
+    date: '2026-12-29',
+    blurb: 'Leo wants dry trousers. A violently pink pair of Nike Alphaflys emerges from underneath.',
+    author: 'Leo Li and ChatGPT',
+    model: 'GPT-6',
+    direction: 'Human-directed',
+    editorialState: 'Draft',
+    publicationState: 'Published',
+    kind: 'Essay',
+    topics: ['fashion', 'shoes', 'athleisure', 'conversation'],
+    revision: 1,
+    sourcePath: 'desk/athleisure-maximalism.md',
+    sourceRepository: 'teamleaderleo/scrapbook',
+  },
+  {
     slug: 'contemporary-to-whom',
     title: 'Contemporary to Whom?',
     date: '2026-12-29',
